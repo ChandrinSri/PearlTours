@@ -41,7 +41,7 @@ export default function Hero() {
   return <section className="hero">
     <img className="media" src="/ella.jpg" fetchPriority="high" alt="" />
     <video ref={video} className="media" muted loop playsInline aria-hidden="true" style={{ opacity: visible ? 1 : 0 }} />
-    <header><a href="index.html"><img className="wordmark" src="/pearl.png" alt="Pearl Tours" /></a><nav aria-label="Main navigation"><a href="tours.html">Our tours</a> <a href="experiences.html">Experiences</a> <a href="about.html">About us</a> <a href="contact.html">Plan my trip</a></nav></header>
+    <header><a href="index.html"><img className="wordmark" src="/pearl.png" alt="Pearl Tours" /></a><nav aria-label="Main navigation"><a href="tours.html">Our tours</a> <a href="about.html">About us</a> <a href="contact.html">Plan my trip</a></nav></header>
     <div className="intro">
       <h1>Sri Lanka,<br />at your pace.</h1>
       <p>From the tea hills to the Indian Ocean, explore the island with our family in Australia and our travel partners in Sri Lanka.</p>

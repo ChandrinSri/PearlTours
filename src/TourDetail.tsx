@@ -1,5 +1,6 @@
 import { tours, type Tour } from './data'
 import SiteNavigation from './SiteNavigation'
+import Footer from './Footer'
 
 export default function TourDetail({ tour }: { tour: Tour }) {
   const related = tour.relatedTourIds.flatMap(id => tours.filter(item => item.id === id))
@@ -36,5 +37,6 @@ export default function TourDetail({ tour }: { tour: Tour }) {
         </aside>
       </div>
     </main>
+    <Footer basePath="../" />
   </>
 }

@@ -34,6 +34,7 @@ export default function Contact() {
   const initialExperience = catalogue.find(item => item.id === params.get('experience'))
   const [tourSlug, setTourSlug] = useState(initialTour?.slug ?? '')
   const [selectedExperiences, setSelectedExperiences] = useState<string[]>(initialExperience ? [initialExperience.id] : [])
+  const [previewKind, setPreviewKind] = useState<'tour' | 'experience'>(initialTour ? 'tour' : 'experience')
   const [search, setSearch] = useState('')
   const [datePreference, setDatePreference] = useState('Flexible dates')
   const [arrival, setArrival] = useState('')
@@ -45,7 +46,11 @@ export default function Contact() {
   const copyFallback = useRef<HTMLTextAreaElement>(null)
   const edited = useRef(false)
   const currentTour = tours.find(tour => tour.slug === tourSlug)
-  const currentExperience = catalogue.find(item => selectedExperiences.includes(item.id))
+  // Selection order is intentional: show the most recently added experience,
+  // not the first item in catalogue order. Changing the tour restores its preview.
+  const currentExperience = catalogue.find(item => item.id === selectedExperiences[selectedExperiences.length - 1])
+  const previewTour = currentTour && (previewKind === 'tour' || !currentExperience) ? currentTour : undefined
+  const previewExperience = previewTour ? undefined : currentExperience
   const today = localToday()
   const dateUndecided = datePreference === 'Dates not decided'
   const exactDates = datePreference === 'Fixed dates'
@@ -62,6 +67,7 @@ export default function Contact() {
   }, [review])
 
   function toggleExperience(id: string) {
+    if (!selectedExperiences.includes(id)) setPreviewKind('experience')
     setSelectedExperiences(previous => previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id])
   }
 
@@ -123,7 +129,7 @@ export default function Contact() {
             <fieldset>
               <legend>Your journey</legend>
               <label>Tour of interest
-                <select name="tour" value={tourSlug} onChange={event => setTourSlug(event.target.value)}>
+                <select name="tour" value={tourSlug} onChange={event => { setTourSlug(event.target.value); setPreviewKind('tour') }}>
                   <option value="">Help me plan a custom trip</option>
                   {tours.map(tour => <option key={tour.slug} value={tour.slug}>{tour.title} · {tour.duration}</option>)}
                 </select>
@@ -212,12 +218,12 @@ export default function Contact() {
         </div>
         <aside className="contact-aside">
           <div className="contact-trip-card">
-            <img src={currentTour?.image ?? currentExperience?.image ?? 'ella.jpg'} alt="" />
+            <img src={previewTour?.image ?? previewExperience?.image ?? 'ella.jpg'} alt="" />
             <div className="contact-trip-copy">
               <p className="home-kicker">Your journey</p>
-              <h2>{currentTour?.title ?? currentExperience?.title ?? 'Sri Lanka, at your pace.'}</h2>
-              <p>{currentTour?.duration ?? currentExperience?.duration ?? 'A personalised itinerary'}</p>
-              <a href={currentTour ? 'tours/' + currentTour.slug + '.html' : currentExperience ? 'experiences.html#' + currentExperience.id : 'tours.html'}>{currentTour ? 'View itinerary' : currentExperience ? 'View experience' : 'Explore our tours'} <span aria-hidden="true">→</span></a>
+              <h2 aria-live="polite">{previewTour?.title ?? previewExperience?.title ?? 'Sri Lanka, at your pace.'}</h2>
+              <p>{previewTour?.duration ?? previewExperience?.duration ?? 'A personalised itinerary'}</p>
+              <a href={previewTour ? 'tours/' + previewTour.slug + '.html' : previewExperience ? 'experiences.html#' + previewExperience.id : 'tours.html'}>{previewTour ? 'View itinerary' : previewExperience ? 'View experience' : 'Explore our tours'} <span aria-hidden="true">→</span></a>
             </div>
           </div>
           <div className="contact-next"><h3>What happens next?</h3><p>Share your enquiry with Pearl Tours so we can discuss your plans, tailor the itinerary and work through the details together.</p></div>

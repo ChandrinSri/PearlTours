@@ -1,4 +1,3 @@
-import { FeaturedExperiences } from './Experiences'
 import TourGrid from './TourGrid'
 import Footer from './Footer'
 import Hero from './Hero'
@@ -34,7 +33,7 @@ function Interests() {
 export default function Home() {
   return (
     <>
-      <main><Hero /><FeaturedTours /><FeaturedExperiences /><WhyPearl /><Interests /></main>
+      <main><Hero /><FeaturedTours /><WhyPearl /><Interests /></main>
       <Footer />
     </>
   )

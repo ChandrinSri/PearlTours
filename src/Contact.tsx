@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, type CSSProperties } from 'react'
 import Footer from './Footer'
 import { tours } from './data'
 import { catalogue } from './experienceCatalogue'
@@ -10,6 +10,123 @@ const accommodationOptions = [
   'No preference yet', 'Comfortable hotels', 'Boutique hotels & guesthouses',
   'Premium hotels & resorts', 'A mix of accommodation',
 ]
+
+type DropdownOption = { value: string; label: string; detail?: string }
+
+function TripDropdown({ label, name, options, value, onChange }: {
+  label: string; name: string; options: DropdownOption[]; value: string; onChange: (value: string) => void
+}) {
+  const id = useId()
+  const root = useRef<HTMLDivElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const list = useRef<HTMLUListElement>(null)
+  const search = useRef({ text: '', time: 0 })
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState(0)
+  const [placement, setPlacement] = useState({ above: false, height: 280 })
+  const selected = Math.max(0, options.findIndex(option => option.value === value))
+
+  function show(index = selected) {
+    const rect = trigger.current?.getBoundingClientRect()
+    const navBottom = document.querySelector('.contact-navigation')?.getBoundingClientRect().bottom ?? 0
+    if (rect) {
+      const below = window.innerHeight - rect.bottom - 12
+      const above = rect.top - Math.max(0, navBottom) - 12
+      const useAbove = below < 240 && above > below
+      setPlacement({ above: useAbove, height: Math.max(92, Math.min(320, useAbove ? above : below)) })
+    }
+    setActive(index)
+    search.current = { text: '', time: 0 }
+    setOpen(true)
+  }
+
+  function choose(index: number) {
+    onChange(options[index].value)
+    setOpen(false)
+    trigger.current?.focus({ preventScroll: true })
+  }
+
+  useEffect(() => {
+    if (!open) return
+    const outside = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false)
+    }
+    const close = () => setOpen(false)
+    document.addEventListener('pointerdown', outside)
+    window.addEventListener('resize', close)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      window.removeEventListener('resize', close)
+    }
+  }, [open])
+
+  useLayoutEffect(() => {
+    if (!open || !list.current) return
+    const option = list.current.children[active] as HTMLElement | undefined
+    if (!option) return
+    const menu = list.current
+    const top = option.offsetTop
+    const bottom = top + option.offsetHeight
+    if (top < menu.scrollTop) menu.scrollTop = top
+    else if (bottom > menu.scrollTop + menu.clientHeight) menu.scrollTop = bottom - menu.clientHeight
+  }, [open, active])
+
+  function keyboard(event: KeyboardEvent<HTMLButtonElement>) {
+    const { key } = event
+    if (key === 'Tab') { setOpen(false); return }
+    if (key === 'Escape' && open) { event.preventDefault(); setOpen(false); return }
+    if (key === 'ArrowDown' || key === 'ArrowUp' || key === 'Home' || key === 'End') {
+      event.preventDefault()
+      const index = key === 'Home' ? 0 : key === 'End' ? options.length - 1 :
+        Math.max(0, Math.min(options.length - 1, (open ? active : selected) + (key === 'ArrowDown' ? 1 : -1)))
+      if (open) setActive(index)
+      else show(index)
+    } else if (key === 'Enter' || key === ' ') {
+      event.preventDefault()
+      if (open) choose(active)
+      else show()
+    } else if (key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault()
+      const now = Date.now()
+      const query = (now - search.current.time < 650 ? search.current.text : '') + key.toLowerCase()
+      const match = options.findIndex(option => option.label.toLowerCase().startsWith(query))
+      if (!open) show(match >= 0 ? match : selected)
+      else if (match >= 0) setActive(match)
+      search.current = { text: query, time: now }
+    }
+  }
+
+  return <div className="trip-dropdown-field" ref={root}>
+    <label id={id + '-label'} htmlFor={id}>{label}</label>
+    <input type="hidden" name={name} value={value} />
+    <div className="trip-dropdown" style={{ '--menu-height': placement.height + 'px' } as CSSProperties}>
+      <button type="button" id={id} ref={trigger} className="trip-dropdown-trigger" role="combobox"
+        aria-labelledby={id + '-label ' + id + '-value'} aria-expanded={open} aria-haspopup="listbox"
+        aria-controls={open ? id + '-list' : undefined} aria-activedescendant={open ? id + '-option-' + active : undefined}
+        onClick={() => open ? setOpen(false) : show()} onKeyDown={keyboard} onBlur={() => setOpen(false)}>
+        <span id={id + '-value'}>{options[selected].label}{options[selected].detail && <small>{options[selected].detail}</small>}</span>
+        <span className="trip-dropdown-chevron" aria-hidden="true" />
+      </button>
+      {open && <ul id={id + '-list'} ref={list} role="listbox" aria-labelledby={id + '-label'}
+        className={'trip-dropdown-menu' + (placement.above ? ' opens-up' : '')}>
+        {options.map((option, index) => <li key={option.value} role="option" id={id + '-option-' + index}
+          aria-selected={index === selected} className={index === active ? 'is-active' : undefined}
+          onPointerMove={event => { if (event.pointerType === 'mouse') setActive(index) }}
+          onMouseDown={event => event.preventDefault()} onClick={() => choose(index)}>
+          <span>{option.label}{option.detail && <small>{option.detail}</small>}</span>
+          {index === selected && <span className="trip-dropdown-tick" aria-hidden="true">✓</span>}
+        </li>)}
+      </ul>}
+    </div>
+  </div>
+}
+
+const tourOptions = [
+  { value: '', label: 'Help me plan a custom trip' },
+  ...tours.map(tour => ({ value: tour.slug, label: tour.title, detail: tour.duration })),
+]
+const dateOptions = ['Flexible dates', 'Fixed dates', 'Dates not decided'].map(value => ({ value, label: value }))
+const stayOptions = accommodationOptions.map(value => ({ value, label: value }))
 
 type Enquiry = {
   subject: string
@@ -37,10 +154,13 @@ export default function Contact() {
   const [previewKind, setPreviewKind] = useState<'tour' | 'experience'>(initialTour ? 'tour' : 'experience')
   const [search, setSearch] = useState('')
   const [datePreference, setDatePreference] = useState('Flexible dates')
+  const [accommodation, setAccommodation] = useState(accommodationOptions[0])
   const [arrival, setArrival] = useState('')
   const [departure, setDeparture] = useState('')
   const [review, setReview] = useState<Enquiry | null>(null)
   const [copyStatus, setCopyStatus] = useState('')
+  const page = useRef<HTMLDivElement>(null)
+  const navigation = useRef<HTMLElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const reviewHeading = useRef<HTMLHeadingElement>(null)
   const copyFallback = useRef<HTMLTextAreaElement>(null)
@@ -55,6 +175,16 @@ export default function Contact() {
   const dateUndecided = datePreference === 'Dates not decided'
   const exactDates = datePreference === 'Fixed dates'
   const matching = catalogue.filter(item => (item.title + ' ' + item.category).toLowerCase().includes(search.trim().toLowerCase()))
+
+  useLayoutEffect(() => {
+    const header = navigation.current
+    if (!header) return
+    const update = () => page.current?.style.setProperty('--contact-nav-height', header.offsetHeight + 'px')
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     if (review) {
@@ -109,8 +239,8 @@ export default function Contact() {
     }
   }
 
-  return <div className="pearl-contact">
-    <header className="about-header contact-navigation">
+  return <div className="pearl-contact" ref={page}>
+    <header className="about-header contact-navigation" ref={navigation}>
       <a href="index.html" aria-label="Pearl Tours home"><img className="wordmark" src="pearl.png" alt="Pearl Tours" /></a>
       <nav aria-label="Main navigation"><a href="tours.html">Our tours</a><a href="experiences.html">Experiences</a><a href="about.html">About us</a><a href="contact.html" className="contact-nav-active" aria-current="page">Plan my trip</a></nav>
     </header>
@@ -128,17 +258,9 @@ export default function Contact() {
             <p className="contact-help">Fields marked with * are required.</p>
             <fieldset>
               <legend>Your journey</legend>
-              <label>Tour of interest
-                <select name="tour" value={tourSlug} onChange={event => { setTourSlug(event.target.value); setPreviewKind('tour') }}>
-                  <option value="">Help me plan a custom trip</option>
-                  {tours.map(tour => <option key={tour.slug} value={tour.slug}>{tour.title} · {tour.duration}</option>)}
-                </select>
-              </label>
-              <label>Travel dates
-                <select name="datePreference" value={datePreference} onChange={event => setDatePreference(event.target.value)}>
-                  <option>Flexible dates</option><option>Fixed dates</option><option>Dates not decided</option>
-                </select>
-              </label>
+              <TripDropdown label="Tour of interest" name="tour" options={tourOptions} value={tourSlug}
+                onChange={value => { setTourSlug(value); setPreviewKind('tour') }} />
+              <TripDropdown label="Travel dates" name="datePreference" options={dateOptions} value={datePreference} onChange={setDatePreference} />
               {!dateUndecided && <div className="contact-fields">
                 <label>Arrival in Sri Lanka{exactDates ? ' *' : ' (optional)'}
                   <input type="date" name="arrival" min={today} value={arrival} required={exactDates} onChange={event => {
@@ -155,9 +277,8 @@ export default function Contact() {
                 <label>Adults *<input name="adults" type="number" min="1" step="1" defaultValue="2" required /></label>
                 <label>Children *<input name="children" type="number" min="0" step="1" defaultValue="0" required /></label>
               </div>
-              <label>Accommodation preference
-                <select name="accommodation">{accommodationOptions.map(option => <option key={option}>{option}</option>)}</select>
-              </label>
+              <TripDropdown label="Accommodation preference" name="accommodation" options={stayOptions}
+                value={accommodation} onChange={setAccommodation} />
             </fieldset>
             <fieldset>
               <legend>Make it your own</legend>

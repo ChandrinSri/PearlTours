@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, type CSSProperties } from 'react'
 import Footer from './Footer'
+import SiteNavigation from './SiteNavigation'
 import { tours } from './data'
 import { catalogue } from './experienceCatalogue'
 
@@ -28,7 +29,7 @@ function TripDropdown({ label, name, options, value, onChange }: {
 
   function show(index = selected) {
     const rect = trigger.current?.getBoundingClientRect()
-    const navBottom = document.querySelector('.contact-navigation')?.getBoundingClientRect().bottom ?? 0
+    const navBottom = document.querySelector('.site-navigation')?.getBoundingClientRect().bottom ?? 0
     if (rect) {
       const below = window.innerHeight - rect.bottom - 12
       const above = rect.top - Math.max(0, navBottom) - 12
@@ -159,8 +160,6 @@ export default function Contact() {
   const [departure, setDeparture] = useState('')
   const [review, setReview] = useState<Enquiry | null>(null)
   const [copyStatus, setCopyStatus] = useState('')
-  const page = useRef<HTMLDivElement>(null)
-  const navigation = useRef<HTMLElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const reviewHeading = useRef<HTMLHeadingElement>(null)
   const copyFallback = useRef<HTMLTextAreaElement>(null)
@@ -175,16 +174,6 @@ export default function Contact() {
   const dateUndecided = datePreference === 'Dates not decided'
   const exactDates = datePreference === 'Fixed dates'
   const matching = catalogue.filter(item => (item.title + ' ' + item.category).toLowerCase().includes(search.trim().toLowerCase()))
-
-  useLayoutEffect(() => {
-    const header = navigation.current
-    if (!header) return
-    const update = () => page.current?.style.setProperty('--contact-nav-height', header.offsetHeight + 'px')
-    update()
-    const observer = new ResizeObserver(update)
-    observer.observe(header)
-    return () => observer.disconnect()
-  }, [])
 
   useEffect(() => {
     if (review) {
@@ -239,11 +228,8 @@ export default function Contact() {
     }
   }
 
-  return <div className="pearl-contact" ref={page}>
-    <header className="about-header contact-navigation" ref={navigation}>
-      <a href="index.html" aria-label="Pearl Tours home"><img className="wordmark" src="pearl.png" alt="Pearl Tours" /></a>
-      <nav aria-label="Main navigation"><a href="tours.html">Our tours</a><a href="experiences.html">Experiences</a><a href="about.html">About us</a><a href="contact.html" className="contact-nav-active" aria-current="page">Plan my trip</a></nav>
-    </header>
+  return <div className="pearl-contact">
+    <SiteNavigation activePage="contact" />
     <main>
       <section className="contact-hero">
         <div className="contact-hero-inner">

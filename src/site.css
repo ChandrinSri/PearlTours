@@ -254,19 +254,20 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 }
 
 /* Pearl trip enquiry */
-.pearl-contact { background: #f9f4e9; color: #123b5d }
-.contact-navigation { padding: .8rem max(4vw,1.25rem); border: 0; gap: 1rem }
+.pearl-contact { background: #f9f4e9; color: #123b5d; --contact-nav-height: 90px }
+.contact-navigation { position: sticky; top: 0; z-index: 30; background: #0b2942; box-shadow: 0 2px 18px #071c301c; padding: .8rem max(4vw,1.25rem); border: 0; gap: 1rem }
 .contact-navigation .wordmark { width: clamp(130px,15vw,198px) }
 .contact-navigation nav { flex-wrap: wrap; justify-content: center; gap: clamp(.6rem,2vw,2rem) }
 .contact-navigation nav a { text-decoration: none; font-weight: 500 }
-.contact-navigation .contact-nav-active { color: #123b5d; background: #d6b875; padding: .55rem 1.1rem; border-radius: 2rem; font-weight: 650 }
+.contact-navigation .contact-nav-active { color: #f0d9a4; text-decoration: underline; text-decoration-color: #d6b875; text-decoration-thickness: 2px; text-underline-offset: .4em }
+.contact-navigation nav a:hover { color: #f0d9a4 }
 .contact-hero { background: #0b2942; color: white; padding: clamp(2.8rem,6vw,5.5rem) 0 clamp(4.5rem,8vw,7rem) }
 .contact-hero-inner { max-width: 78rem; margin: auto; padding-inline: clamp(1.25rem,5vw,4rem) }
 .contact-hero h1 { font-size: clamp(2.8rem,6vw,5.5rem); letter-spacing: -.035em; max-width: 18ch }
 .contact-hero p { font-size: clamp(1rem,1.6vw,1.15rem); max-width: 52ch; margin: 1.25rem 0 0; color: #e9f3f3 }
 .contact-layout { position: relative; max-width: 78rem; margin: -2.1rem auto 0; padding: 0 clamp(1.25rem,5vw,4rem) clamp(3rem,6vw,5rem); display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: clamp(1.2rem,3vw,2.4rem); align-items: start }
 .contact-form-card { min-width: 0; background: #fffdf8; padding: clamp(1.25rem,3vw,2.75rem); border-radius: 1.2rem; box-shadow: 0 12px 38px #123b5d12; border: 1px solid #e8e2d6 }
-.contact-form-card h2 { font-size: clamp(2rem,3vw,2.7rem); margin: 0; letter-spacing: -.025em; scroll-margin-top: 1rem; outline: none }
+.contact-form-card h2 { font-size: clamp(2rem,3vw,2.7rem); margin: 0; letter-spacing: -.025em; scroll-margin-top: calc(var(--contact-nav-height) + 1rem); outline: none }
 .trip-enquiry { gap: 1.5rem }
 .trip-enquiry[hidden] { display: none }
 .contact-help { font-size: .9rem; color: #526a76; margin: 0 }
@@ -291,7 +292,7 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 .contact-form-actions { display: grid; gap: .8rem; border-top: 1px solid #e0d9c9; padding-top: 1.35rem }
 .trip-enquiry .home-primary,.contact-review .home-primary { background: #36b6b0; color: #082b40; border: 0; border-radius: 2rem; display: inline-flex; justify-content: center; gap: .8rem; font: inherit; font-weight: 650; padding: .85rem 1.4rem; justify-self: stretch }
 .trip-enquiry .home-primary:hover,.contact-review .home-primary:hover { background: #70d1cb }
-.contact-aside { min-width: 0; display: grid; gap: 1.25rem; position: sticky; top: 1.25rem }
+.contact-aside { min-width: 0; display: grid; gap: 1.25rem; position: sticky; top: calc(var(--contact-nav-height) + 1.25rem) }
 .contact-trip-card { background: #123b5d; color: white; border-radius: 1.2rem; overflow: hidden; box-shadow: 0 12px 30px #123b5d12 }
 .contact-trip-card img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover }
 .contact-trip-copy { padding: 1.5rem }
@@ -322,7 +323,7 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
   .contact-next { display: none }
   .contact-navigation { justify-content: center; flex-wrap: wrap; gap: .6rem }
   .contact-navigation nav { gap: .65rem; font-size: .85rem }
-  .contact-navigation .contact-nav-active { padding: .4rem .7rem }
+  .contact-navigation nav { width: 100% }
 }
 @media (max-width: 27rem) {
   .contact-fields,.contact-review-list > div { grid-template-columns: minmax(0,1fr); gap: .4rem }
@@ -372,4 +373,29 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
   .about-value-card > div { padding: .9rem }
   .about-value-card h3 { font-size: 1.3rem }
   .about-value-card p { font-size: .88rem }
+}
+
+/* Select-only trip dropdowns: branded menu, with native form values. */
+.trip-dropdown-field { display: grid; gap: .5rem; min-width: 0 }
+.trip-dropdown { position: relative; min-width: 0 }
+.trip-enquiry .trip-dropdown-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 3rem; background: #fff; color: #123b5d; border: 1px solid #c5cec9; border-radius: .65rem; padding: .75rem .85rem; text-align: left; font: inherit }
+.trip-dropdown-trigger > span:first-child { min-width: 0; overflow-wrap: anywhere }
+.trip-dropdown-trigger small,.trip-dropdown-menu small { display: block; font-size: .78rem; font-weight: 400; color: #526a76; margin-top: .15rem }
+.trip-enquiry .trip-dropdown-trigger[aria-expanded="true"] { border-color: #218e89; box-shadow: 0 0 0 2px #36b6b028 }
+.trip-dropdown-trigger:focus-visible { outline: 2px solid #218e89; outline-offset: 2px }
+.trip-dropdown-chevron { flex: none; width: .55rem; height: .55rem; border-right: 2px solid #123b5d; border-bottom: 2px solid #123b5d; transform: rotate(45deg); margin: -.25rem .2rem 0 0 }
+.trip-dropdown-trigger[aria-expanded="true"] .trip-dropdown-chevron { transform: rotate(225deg); margin-top: .25rem }
+.trip-dropdown-menu { position: absolute; z-index: 25; top: calc(100% + .4rem); left: 0; right: 0; margin: 0; padding: .35rem; list-style: none; max-height: var(--menu-height, 18rem); overflow-y: auto; overscroll-behavior: contain; background: #fffdf8; border: 1px solid #c5cec9; border-radius: .8rem; box-shadow: 0 12px 30px #123b5d26; scrollbar-color: #a8c9c6 transparent }
+.trip-dropdown-menu.opens-up { top: auto; bottom: calc(100% + .4rem) }
+.trip-dropdown-menu li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 44px; border-radius: .45rem; padding: .65rem .75rem; cursor: pointer; line-height: 1.35; font-size: .94rem; overflow-wrap: anywhere }
+.trip-dropdown-menu li[aria-selected="true"] { background: #d6ede9; font-weight: 650 }
+.trip-dropdown-menu li.is-active { background: #e5f3f2; outline: 1px solid #36b6b0; outline-offset: -1px }
+.trip-dropdown-tick { flex: none; color: #176d68; font-weight: 700 }
+@media (prefers-reduced-motion: no-preference) {
+  .trip-dropdown-menu { animation: trip-menu-in .14s ease-out both }
+  @keyframes trip-menu-in { from { opacity: 0; transform: translateY(-4px) } to { opacity: 1; transform: translateY(0) } }
+}
+@media (max-width: 48rem) {
+  .trip-enquiry .trip-dropdown-trigger { font-size: 1rem }
+  .trip-dropdown-menu li { padding: .75rem; font-size: 1rem }
 }

@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import Footer from './Footer'
-import { HomeNavigation, useScrollPanels } from './Home'
+import { useScrollPanels } from './Home'
+import SiteNavigation from './SiteNavigation'
 import { catalogue } from './experienceCatalogue'
 
 // Set VITE_PEARL_GROUND_TEAM_PHOTO to a public direct image URL when the
@@ -19,7 +20,7 @@ export default function About() {
   const story = useScrollPanels()
 
   return <div className="pearl-home pearl-about">
-    <HomeNavigation activePage="about" />
+    <SiteNavigation activePage="about" overlay />
     <main ref={story} className="home-story about-panels">
       <section className="hero about-hero">
         <img className="media" src={photo('pidurangala-sunrise')} alt="" fetchPriority="high" onError={event => { if (!event.currentTarget.src.endsWith('/ella.jpg')) event.currentTarget.src = 'ella.jpg' }} />

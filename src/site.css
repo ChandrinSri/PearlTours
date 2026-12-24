@@ -329,3 +329,47 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
   .contact-fields { gap: .9rem }
   .contact-trip-copy h2 { font-size: 1.4rem }
 }
+
+/* About Pearl Tours — shared scroll panels, distinct editorial layouts. */
+.pearl-about .home-nav a[aria-current="page"] { color: #e2cb91; text-decoration: underline; text-underline-offset: .4rem }
+.pearl-about .about-hero::after { background: linear-gradient(90deg,#06192beb 0%,#06192b9e 52%,#06192b22 100%),linear-gradient(0deg,#06192b9c,transparent 45%) }
+.pearl-about .about-hero .home-hero-copy { max-width: 71rem }
+.pearl-about .about-hero h1 { font-size: clamp(3rem,6.8vw,7rem); text-wrap: balance }
+.about-origin,.about-values { background: #f9f4e9 }
+.about-ground { background: #123b5d; color: white }
+.pearl-about .about-ground .home-kicker { color: #e2cb91 }
+.about-split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(1.5rem,5vw,5rem) }
+.about-copy h2 { font-size: clamp(2.5rem,5vw,4.7rem); letter-spacing: -.035em; line-height: 1.06; margin: 0 0 1.5rem }
+.about-copy p:not(.home-kicker) { font-size: clamp(1rem,1.25vw,1.12rem); max-width: 51ch; margin: 0 0 1.2rem }
+.about-story-image,.about-team-photo { margin: 0; border-radius: 1.35rem; overflow: hidden; aspect-ratio: 5/4; background: #0b2942 }
+.about-story-image img,.about-team-photo > img,.about-team-placeholder img { display: block; width: 100%; height: 100%; object-fit: cover }
+.about-team-placeholder { position: relative; width: 100%; height: 100%; display: grid; place-items: center; isolation: isolate; text-align: center; padding: 1.5rem }
+.about-team-placeholder img { position: absolute; inset: 0; z-index: -2 }
+.about-team-placeholder::after { content: ""; position: absolute; inset: 0; background: #06192bd0; z-index: -1 }
+.about-team-placeholder strong { display: block; font: clamp(1.8rem,3.4vw,3rem)/1.15 Georgia,serif; color: #f2e2b8 }
+.about-team-placeholder small { display: block; margin-top: .6rem; color: #e2ecee; font-size: .9rem }
+.about-values-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem }
+.about-value-card { min-width: 0; overflow: hidden; border: 1px solid #deded5; border-radius: 1rem; background: #fffdf8 }
+.about-value-card img { display: block; width: 100%; aspect-ratio: 5/3; object-fit: cover }
+.about-value-card > div { padding: 1.2rem }
+.about-value-card h3 { font: 1.55rem/1.15 Georgia,serif; margin: 0 0 .6rem }
+.about-value-card p { font-size: .95rem; margin: 0 }
+.about-closing { position: relative; isolation: isolate; background: #123b5d }
+.about-closing h2 { margin: 0 auto 1.5rem }
+.about-closing p { max-width: 46ch; margin: 0 auto 2rem; font-size: 1.12rem; color: #e4eeee }
+.about-closing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem }
+@media (max-width: 64rem) {
+  .about-values-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@media (max-width: 48rem) {
+  .pearl-about .about-hero h1 { font-size: clamp(2.9rem,10vw,5.25rem) }
+  .about-split { grid-template-columns: minmax(0,1fr) }
+  .about-copy h2 { font-size: clamp(2.4rem,8vw,3.6rem); margin-bottom: 1.1rem }
+  .about-ground .about-team-photo { grid-row: 2 }
+  .about-values-grid { grid-template-columns: 1fr }
+  .about-value-card { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr) }
+  .about-value-card img { height: 100%; aspect-ratio: auto }
+  .about-value-card > div { padding: .9rem }
+  .about-value-card h3 { font-size: 1.3rem }
+  .about-value-card p { font-size: .88rem }
+}

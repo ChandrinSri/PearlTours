@@ -31,8 +31,8 @@ function FeaturedTours() {
         <div><p className="home-kicker">Curated Sri Lankan journeys</p><h2>Find your journey.</h2></div>
         <p>Take the scenic route, discover extraordinary wildlife or slow down by the coast. Find an itinerary that feels right for you.</p>
       </div>
-      <div className="home-tour-grid" data-reveal>
-        {featured.map(tour => <a className="home-tour-card" href={'tours/' + tour.slug + '.html'} key={tour.slug}>
+      <div className="home-tour-grid">
+        {featured.map(tour => <a className="home-tour-card" data-reveal href={'tours/' + tour.slug + '.html'} key={tour.slug}>
           <img src={tour.image} alt="" loading="lazy" />
           <div className="home-tour-copy"><small>{tour.duration}</small><h3>{tour.title}</h3><p>{tour.description}</p><span>View itinerary</span></div>
         </a>)}
@@ -49,8 +49,8 @@ function Interests() {
         <div><p className="home-kicker">Explore by interest</p><h2>What calls you to Sri Lanka?</h2></div>
         <p>From ancient cities to quiet escapes, explore our collection by the kind of holiday you have in mind.</p>
       </div>
-      <div className="home-interest-grid" data-reveal>
-        {TOUR_CATEGORIES.map(category => <a href={'tours.html?category=' + category.id + '#itineraries'} key={category.id}>
+      <div className="home-interest-grid">
+        {TOUR_CATEGORIES.map(category => <a data-reveal href={'tours.html?category=' + category.id + '#itineraries'} key={category.id}>
           <img loading="lazy" src={category.image} alt="" /><span><strong>{category.title}</strong><small>{category.subTours.length} {category.subTours.length === 1 ? 'itinerary' : 'itineraries'}</small></span>
         </a>)}
       </div>
@@ -93,32 +93,49 @@ export default function Home() {
   const story = useRef<HTMLElement>(null)
   useEffect(() => {
     const root = story.current
-    if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const panels = Array.from(root.querySelectorAll<HTMLElement>('.home-panel'))
+    if (!root) return
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    const nav = document.querySelector<HTMLElement>('.home-nav')
+    const panels = Array.from(root.querySelectorAll<HTMLElement>(':scope > .hero, :scope > .home-panel'))
     const updatePins = () => {
-      const navHeight = document.querySelector('.home-nav')?.getBoundingClientRect().height ?? 76
+      const navHeight = nav?.getBoundingClientRect().height ?? 76
+      const viewport = window.innerHeight
+      root.style.setProperty('--home-nav-height', navHeight + 'px')
+      root.style.setProperty('--home-viewport-height', viewport + 'px')
+      root.toggleAttribute('data-stacked', !motion.matches)
+      if (motion.matches) return
       for (const panel of panels) {
-        // Taller panels scroll to their bottom before the next panel covers them.
-        panel.style.setProperty('--panel-top', Math.min(navHeight, window.innerHeight - panel.offsetHeight) + 'px')
+        // Once a panel settles, its bottom fills the viewport. Short panels
+        // tuck their rounded corners behind the fixed header; tall panels
+        // scroll naturally until all their content has been seen.
+        const isHero = panel.classList.contains('hero')
+        const radius = isHero ? 0 : parseFloat(getComputedStyle(panel).borderTopLeftRadius) || 0
+        const ceiling = isHero ? 0 : navHeight - radius
+        panel.style.setProperty('--panel-top', Math.min(ceiling, viewport - panel.offsetHeight) + 'px')
       }
     }
     const sizeObserver = new ResizeObserver(updatePins)
     panels.forEach(panel => sizeObserver.observe(panel))
+    if (nav) sizeObserver.observe(nav)
     window.addEventListener('resize', updatePins)
+    motion.addEventListener('change', updatePins)
     updatePins()
     const observer = new IntersectionObserver(entries => {
+      if (motion.matches) return
       for (const entry of entries) {
         if (entry.isIntersecting) {
           entry.target.classList.add('has-entered')
           observer.unobserve(entry.target)
         }
       }
-    }, { threshold: 0.12 })
-    root.querySelectorAll('[data-reveal], #experiences').forEach(item => observer.observe(item))
+    }, { threshold: 0.1 })
+    root.querySelectorAll('[data-reveal], #experiences h2, #experiences .activity-card, #experiences .activity-discover').forEach(item => observer.observe(item))
     return () => {
       sizeObserver.disconnect()
       observer.disconnect()
       window.removeEventListener('resize', updatePins)
+      motion.removeEventListener('change', updatePins)
+      root.removeAttribute('data-stacked')
     }
   }, [])
   return <div className="pearl-home">

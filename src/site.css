@@ -134,15 +134,15 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 /* Pearl homepage — the content panels layer over the cinematic opening. */
 .pearl-home { background: #071c30; color: #123b5d }
 .home-nav { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; padding: .8rem max(4vw,1.25rem); min-height: 76px; border: 0; color: white; background: linear-gradient(#071c30bb,transparent); transition: background .25s ease }
-.home-nav.is-scrolled { background: #0b2942f5; backdrop-filter: blur(14px); box-shadow: 0 2px 20px #071c3024 }
+.home-nav.is-scrolled { background: #0b2942; backdrop-filter: blur(14px); box-shadow: 0 2px 20px #071c3024 }
 .home-nav .wordmark { width: clamp(130px,15vw,198px) }
 .home-nav nav { flex-wrap: wrap; gap: clamp(.6rem,2vw,2rem) }
 .home-nav nav a { color: white; text-decoration: none; font-weight: 500 }
 .home-nav nav a:hover { color: #d6b875 }
 .home-nav .nav-plan { color: #123b5d; background: #d6b875; padding: .55rem 1.1rem; border-radius: 2rem; font-weight: 650 }
 .home-nav .nav-plan:hover { color: #123b5d; background: #ecdaa4 }
-.home-story { position: relative; isolation: isolate }
-.pearl-home .hero { min-height: 100svh; position: sticky; top: 0; justify-content: center; padding: 9rem 6vw 6rem; background: #123b5d }
+.home-story { position: relative; isolation: isolate; --home-nav-height: 76px; --home-viewport-height: 100svh; --panel-radius: clamp(1.5rem,4vw,3.7rem); --panel-hold: clamp(120px,24svh,240px) }
+.pearl-home .hero { min-height: 100svh; position: relative; justify-content: center; padding: 9rem 6vw 6rem; background: #123b5d }
 .pearl-home .hero::after { background: linear-gradient(90deg,#06192be6 0%,#071c3066 55%,#071c3010 100%),linear-gradient(0deg,#05182b99,transparent 38%) }
 .pearl-home .home-hero-copy { padding: 0; max-width: 52rem; animation: pearl-enter .85s ease both }
 .pearl-home .intro h1 { font-size: clamp(3.7rem,8vw,7.7rem); line-height: .98; letter-spacing: -.045em; text-wrap: balance }
@@ -161,7 +161,7 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 .home-scroll { position: absolute; bottom: 4rem; left: 6vw; display: flex; align-items: center; gap: .6rem; text-decoration: none; color: white; font-size: .9rem }
 .home-scroll span { font-size: 1.5rem; line-height: 1 }
 .pearl-home .hero button { bottom: 4rem; right: 4vw }
-.home-panel { position: relative; border-radius: clamp(1.5rem,4vw,3.7rem) clamp(1.5rem,4vw,3.7rem) 0 0; margin-top: -2.2rem; padding: clamp(3.5rem,6vw,6rem) 0 5rem; box-shadow: 0 -10px 40px #071c3020; scroll-margin-top: 90px }
+.home-panel { position: relative; border-radius: var(--panel-radius) var(--panel-radius) 0 0; margin-top: 0; padding: clamp(3.5rem,6vw,6rem) 0 5rem; box-shadow: 0 -10px 40px #071c3020; scroll-margin-top: var(--home-nav-height) }
 .home-inner { max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem,5vw,4rem) }
 .home-section-heading { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,.8fr); gap: 2rem; align-items: end; margin-bottom: 2rem }
 .home-section-heading p:last-child { margin: 0; max-width: 42ch }
@@ -205,8 +205,24 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 .pearl-home .site-footer { background: #071c30 }
 @keyframes pearl-enter { from { opacity: .65; transform: translateY(18px) } to { opacity: 1; transform: translateY(0) } }
 .home-story .has-entered { animation: pearl-enter .7s ease both }
-@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-  .home-panel { position: sticky; top: var(--panel-top,0px) }
+@media (prefers-reduced-motion: no-preference) {
+  .home-story[data-stacked] > .hero {
+    position: sticky;
+    top: var(--panel-top,0px);
+    min-height: var(--home-viewport-height);
+  }
+  .home-story[data-stacked] > .home-panel {
+    position: sticky;
+    top: var(--panel-top,0px);
+    min-height: calc(var(--home-viewport-height) - var(--home-nav-height) + var(--panel-radius));
+    display: grid;
+    align-content: center;
+    /* The previous sticky panel covers this scroll distance; no blank spacer
+       is visible. Only after the hold does the next panel enter the viewport. */
+    margin-top: var(--panel-hold);
+  }
+  .home-story[data-stacked] > .home-panel > .home-inner,
+  .home-story[data-stacked] > .home-panel > #experiences { width: 100% }
 }
 @media (max-width: 63.99rem) {
   .home-interest-grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
@@ -214,6 +230,7 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
   .home-tour-card { min-height: 24rem }
 }
 @media (max-width: 48rem) {
+  .home-story { --panel-hold: clamp(80px,17svh,150px) }
   .home-nav { flex-wrap: wrap; justify-content: center; gap: .6rem; padding: .65rem 1rem }
   .home-nav nav { width: 100%; justify-content: center; gap: .65rem; font-size: .9rem }
   .home-nav .nav-plan { padding: .38rem .7rem }
@@ -228,10 +245,10 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
   .home-interest-grid a { flex-direction: column; align-items: stretch }
   .home-interest-grid img { width: 100%; height: auto; aspect-ratio: 16/9 }
   .home-interest-grid strong { font-size: .9rem }
-  .home-panel,.pearl-home #featured,.pearl-home #tours { scroll-margin-top: 132px; padding-bottom: 3.75rem }
+  .home-panel,.pearl-home #featured,.pearl-home #tours { padding-bottom: 3.75rem }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pearl-home .hero,.home-panel { position: relative; top: auto }
+  .pearl-home .hero,.home-panel { position: relative; top: auto; margin-top: 0 }
   .pearl-home .home-hero-copy,.home-story .has-entered { animation: none }
   .home-tour-card img,.home-button,.home-nav { transition: none }
 }

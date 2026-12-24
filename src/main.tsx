@@ -1,4 +1,5 @@
 import Tours from './Tours'
+import Experiences from './Experiences'
 import Contact from './Contact'
 import About from './About'
 import { createRoot } from 'react-dom/client'
@@ -12,6 +13,7 @@ const pages: Record<string, React.ReactNode> = {
   'about.html': <About />,
   'contact.html': <Contact />,
   'tours.html': <Tours />,
+  'experiences.html': <Experiences />,
 }
 const page = pages[location.pathname.split('/').pop() ?? ''] ?? <Home />
 createRoot(document.getElementById('root')!).render(tour ? <TourDetail tour={tour} /> : page)

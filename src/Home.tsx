@@ -6,7 +6,7 @@ import { catalogue } from './experienceCatalogue'
 import { tours } from './data'
 import { TOUR_CATEGORIES } from './tourCatalogue'
 
-function HomeNavigation() {
+export function HomeNavigation({ activePage }: { activePage?: 'about' } = {}) {
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 40)
@@ -17,7 +17,7 @@ function HomeNavigation() {
   return <header className={'home-nav' + (scrolled ? ' is-scrolled' : '')}>
     <a href="index.html" aria-label="Pearl Tours home"><img className="wordmark" src="pearl.png" alt="Pearl Tours" /></a>
     <nav aria-label="Main navigation">
-      <a href="tours.html">Our tours</a><a href="experiences.html">Experiences</a><a href="about.html">About us</a>
+      <a href="tours.html">Our tours</a><a href="experiences.html">Experiences</a><a href="about.html" aria-current={activePage === 'about' ? 'page' : undefined}>About us</a>
       <a className="nav-plan" href="contact.html">Plan my trip</a>
     </nav>
   </header>
@@ -66,7 +66,7 @@ function WhyPearl() {
       <div className="home-why-copy" data-reveal>
         <p className="home-kicker">From Australia to the island</p>
         <h2 id="why-pearl">A journey with a personal touch.</h2>
-        <p>We are a family travel business based in Australia, working with our travel partners at Tremendous Lanka to help you explore Sri Lanka.</p>
+        <p>We are a family travel business based in Australia, backed by experienced local travel teams and strong ground support in Sri Lanka.</p>
         <p>Tell us what you love, how you like to travel and the places you're drawn to. Together, we can shape a holiday around your interests.</p>
         <a className="home-button dark-outline" href="about.html">Get to know Pearl Tours</a>
       </div>
@@ -89,7 +89,7 @@ function PlanTrip() {
   </section>
 }
 
-export default function Home() {
+export function useScrollPanels() {
   const story = useRef<HTMLElement>(null)
   useEffect(() => {
     const root = story.current
@@ -138,6 +138,11 @@ export default function Home() {
       root.removeAttribute('data-stacked')
     }
   }, [])
+  return story
+}
+
+export default function Home() {
+  const story = useScrollPanels()
   return <div className="pearl-home">
     <HomeNavigation />
     <main ref={story} className="home-story">

@@ -252,3 +252,80 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
   .pearl-home .home-hero-copy,.home-story .has-entered { animation: none }
   .home-tour-card img,.home-button,.home-nav { transition: none }
 }
+
+/* Pearl trip enquiry */
+.pearl-contact { background: #f9f4e9; color: #123b5d }
+.contact-navigation { padding: .8rem max(4vw,1.25rem); border: 0; gap: 1rem }
+.contact-navigation .wordmark { width: clamp(130px,15vw,198px) }
+.contact-navigation nav { flex-wrap: wrap; justify-content: center; gap: clamp(.6rem,2vw,2rem) }
+.contact-navigation nav a { text-decoration: none; font-weight: 500 }
+.contact-navigation .contact-nav-active { color: #123b5d; background: #d6b875; padding: .55rem 1.1rem; border-radius: 2rem; font-weight: 650 }
+.contact-hero { background: #0b2942; color: white; padding: clamp(2.8rem,6vw,5.5rem) 0 clamp(4.5rem,8vw,7rem) }
+.contact-hero-inner { max-width: 78rem; margin: auto; padding-inline: clamp(1.25rem,5vw,4rem) }
+.contact-hero h1 { font-size: clamp(2.8rem,6vw,5.5rem); letter-spacing: -.035em; max-width: 18ch }
+.contact-hero p { font-size: clamp(1rem,1.6vw,1.15rem); max-width: 52ch; margin: 1.25rem 0 0; color: #e9f3f3 }
+.contact-layout { position: relative; max-width: 78rem; margin: -2.1rem auto 0; padding: 0 clamp(1.25rem,5vw,4rem) clamp(3rem,6vw,5rem); display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: clamp(1.2rem,3vw,2.4rem); align-items: start }
+.contact-form-card { min-width: 0; background: #fffdf8; padding: clamp(1.25rem,3vw,2.75rem); border-radius: 1.2rem; box-shadow: 0 12px 38px #123b5d12; border: 1px solid #e8e2d6 }
+.contact-form-card h2 { font-size: clamp(2rem,3vw,2.7rem); margin: 0; letter-spacing: -.025em; scroll-margin-top: 1rem; outline: none }
+.trip-enquiry { gap: 1.5rem }
+.trip-enquiry[hidden] { display: none }
+.contact-help { font-size: .9rem; color: #526a76; margin: 0 }
+.trip-enquiry fieldset { border: 0; border-top: 1px solid #e0d9c9; padding: 1rem 0 0; margin: 0; min-width: 0; display: grid; gap: 1.15rem }
+.trip-enquiry legend { font: 1.5rem Georgia,serif; padding: 0 .6rem 0 0; font-weight: 500 }
+.trip-enquiry label,.contact-review label { font-size: .93rem; font-weight: 600; min-width: 0 }
+.trip-enquiry input:not([type=checkbox]),.trip-enquiry select,.trip-enquiry textarea,.contact-review textarea { border: 1px solid #c5cec9; border-radius: .6rem; background: white; color: #123b5d; padding: .75rem .85rem; width: 100%; min-width: 0; font: inherit; font-weight: 400; min-height: 2.85rem }
+.trip-enquiry :is(input,select,textarea):focus-visible,.contact-review textarea:focus-visible,.contact-experience-results:focus-visible { outline: 2px solid #218e89; outline-offset: 2px }
+.trip-enquiry textarea,.contact-review textarea { resize: vertical }
+.contact-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem }
+.contact-experience-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .6rem }
+.contact-experience-heading h3 { font-size: 1rem; margin: 0 0 .25rem }
+.contact-selection-count { background: #d6ede9; border-radius: 1rem; padding: .2rem .7rem; font-size: .8rem; font-weight: 650; white-space: nowrap }
+.contact-experience-results { border: 1px solid #c5cec9; padding: .6rem .8rem; border-radius: .6rem; max-height: 19rem; overflow-y: auto; overscroll-behavior: auto; background: white }
+.contact-experience-group h4 { font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; color: #526a76; margin: .7rem 0 .25rem }
+.trip-enquiry .contact-check { display: flex; align-items: start; gap: .75rem; padding: .65rem .35rem; border-bottom: 1px solid #eeeeea; cursor: pointer }
+.trip-enquiry .contact-check:last-child { border-bottom: 0 }
+.trip-enquiry .contact-check input { flex: none; accent-color: #218e89; width: 1.15rem; height: 1.15rem; margin: .2rem 0 0 }
+.contact-check small { display: block; color: #526a76; font-weight: 400 }
+.contact-chosen { display: flex; flex-wrap: wrap; gap: .45rem }
+.contact-chosen button { font: inherit; font-size: .82rem; background: #e2f1ef; color: #123b5d; border: 1px solid #a9d6d2; border-radius: 1rem; padding: .35rem .7rem; text-align: left }
+.contact-form-actions { display: grid; gap: .8rem; border-top: 1px solid #e0d9c9; padding-top: 1.35rem }
+.trip-enquiry .home-primary,.contact-review .home-primary { background: #36b6b0; color: #082b40; border: 0; border-radius: 2rem; display: inline-flex; justify-content: center; gap: .8rem; font: inherit; font-weight: 650; padding: .85rem 1.4rem; justify-self: stretch }
+.trip-enquiry .home-primary:hover,.contact-review .home-primary:hover { background: #70d1cb }
+.contact-aside { min-width: 0; display: grid; gap: 1.25rem; position: sticky; top: 1.25rem }
+.contact-trip-card { background: #123b5d; color: white; border-radius: 1.2rem; overflow: hidden; box-shadow: 0 12px 30px #123b5d12 }
+.contact-trip-card img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover }
+.contact-trip-copy { padding: 1.5rem }
+.contact-trip-copy .home-kicker { color: #e2cb91; font-size: .8rem; text-transform: uppercase; font-weight: 700; letter-spacing: .12em; margin: 0 0 .7rem }
+.contact-trip-copy h2 { font-size: clamp(1.7rem,3vw,2.5rem); margin: 0 }
+.contact-trip-copy p:not(.home-kicker) { color: #d5e6eb; margin: .8rem 0 1.2rem }
+.contact-trip-copy a { color: #a9ede8; text-underline-offset: .25em }
+.contact-next { background: #e2f1ef; border-radius: 1rem; padding: 1.4rem }
+.contact-next h3 { font: 1.45rem Georgia,serif; margin: 0 0 .6rem }
+.contact-next p { margin: 0; font-size: .95rem }
+.contact-review { display: grid; gap: 1.25rem }
+.contact-review > p { margin: 0 }
+.contact-review-list { margin: 0 }
+.contact-review-list > div { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: .75rem; border-bottom: 1px solid #e0d9c9; padding: .75rem 0 }
+.contact-review-list dt { font-weight: 650; font-size: .9rem }
+.contact-review-list dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap }
+.contact-delivery-note { padding: 1rem; background: #e2f1ef; border-radius: .65rem; font-size: .95rem }
+.contact-review-actions { display: flex; flex-wrap: wrap; gap: .65rem }
+.contact-review-actions button { background: transparent; cursor: pointer }
+.contact-review-actions button:hover { background: #123b5d; color: white }
+.contact-review textarea { display: block; margin-top: .5rem }
+@media (max-width: 48rem) {
+  .contact-layout { grid-template-columns: minmax(0,1fr); margin-top: -1.5rem; padding-inline: 1rem }
+  .contact-aside { position: static; grid-row: 1; grid-template-columns: minmax(0,1fr) }
+  .contact-trip-card { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0,1.2fr) }
+  .contact-trip-card img { height: 100%; aspect-ratio: auto }
+  .contact-trip-copy { padding: .9rem }
+  .contact-next { display: none }
+  .contact-navigation { justify-content: center; flex-wrap: wrap; gap: .6rem }
+  .contact-navigation nav { gap: .65rem; font-size: .85rem }
+  .contact-navigation .contact-nav-active { padding: .4rem .7rem }
+}
+@media (max-width: 27rem) {
+  .contact-fields,.contact-review-list > div { grid-template-columns: minmax(0,1fr); gap: .4rem }
+  .contact-fields { gap: .9rem }
+  .contact-trip-copy h2 { font-size: 1.4rem }
+}

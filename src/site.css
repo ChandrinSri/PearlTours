@@ -97,3 +97,34 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
   .detail-columns { grid-template-columns: minmax(0,2fr) minmax(0,1fr) }
   .detail-columns aside { align-self: start; position: sticky; top: 1rem }
 }
+
+.activity-content { max-width: 80rem; margin: auto; padding: clamp(1rem,4vw,3rem) }
+.activity-filters { display: flex; flex-wrap: wrap; gap: .5rem }
+.activity-filters button { font: inherit; border: 1px solid #c1d2d2; border-radius: 1.5rem; background: white; color: #123b5d; padding: .6rem .95rem }
+.activity-filters button[aria-pressed="true"] { background: #123b5d; color: white; border-color: #123b5d }
+.activity-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: 1.25rem }
+.activity-card { background: white; border-radius: .8rem; overflow: hidden; display: flex; flex-direction: column }
+.activity-picture { position: relative; display: block; aspect-ratio: 16/10 }
+.activity-picture img { width: 100%; height: 100%; object-fit: cover }
+.activity-category,.activity-duration { position: absolute; background: #123b5d; color: white; padding: .35rem .65rem; border-radius: .35rem; font-size: .85rem }
+.activity-category { top: .65rem; left: .65rem }
+.activity-duration { bottom: .65rem; right: .65rem }
+.activity-copy { padding: 1.15rem; display: flex; flex-direction: column; flex: 1 }
+.activity-copy h3 { font-size: 1.2rem; margin: 0 0 .65rem }
+.activity-copy h3 a { text-decoration: none }
+.activity-copy h3 a:hover { text-decoration: underline }
+.activity-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .35rem }
+.activity-tags li { background: #e5f3f2; border-radius: .3rem; padding: .2rem .5rem; font-size: .85rem }
+.activity-discover { display: block; margin-top: auto; padding-top: .75rem; font-weight: 650; text-underline-offset: .2em }
+#experiences > .activity-discover { margin-top: 1rem }
+.activity-info { background: #123b5d; color: white; padding: 1rem 6vw; display: flex; gap: .75rem 1.5rem; flex-wrap: wrap; align-items: center }
+.activity-info a { margin-left: auto }
+.detail-columns h2 { font-size: clamp(1.5rem,2.5vw,2rem); margin-bottom: 1rem }
+.activity-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem }
+.activity-gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: .5rem }
+.activity-gallery img:nth-child(4n+1),.activity-gallery img:nth-child(4n) { grid-column: 1/-1; aspect-ratio: 16/9 }
+.activity-related { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap: .8rem }
+.activity-related a { text-decoration: none; display: flex; flex-direction: column; gap: .25rem }
+.activity-related img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: .4rem }
+.about-header nav,.hero nav { flex-wrap: wrap; justify-content: center }
+@media (max-width: 42rem) { .about-header { flex-wrap: wrap; justify-content: center; gap: .75rem } }

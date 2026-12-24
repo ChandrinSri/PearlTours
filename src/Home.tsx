@@ -1,6 +1,7 @@
 import TourGrid from './TourGrid'
 import Footer from './Footer'
 import Hero from './Hero'
+import { FeaturedExperiences } from './Experiences'
 import { tours } from './data'
 
 function WhyPearl() {
@@ -33,7 +34,7 @@ function Interests() {
 export default function Home() {
   return (
     <>
-      <main><Hero /><FeaturedTours /><WhyPearl /><Interests /></main>
+      <main><Hero /><FeaturedTours /><WhyPearl /><Interests /><FeaturedExperiences /></main>
       <Footer />
     </>
   )

@@ -1,27 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import Footer from './Footer'
+import SiteNavigation from './SiteNavigation'
 import Hero from './Hero'
 import { FeaturedExperiences } from './Experiences'
 import { catalogue } from './experienceCatalogue'
 import { tours } from './data'
 import { TOUR_CATEGORIES } from './tourCatalogue'
-
-export function HomeNavigation({ activePage }: { activePage?: 'about' } = {}) {
-  const [scrolled, setScrolled] = useState(false)
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 40)
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
-  }, [])
-  return <header className={'home-nav' + (scrolled ? ' is-scrolled' : '')}>
-    <a href="index.html" aria-label="Pearl Tours home"><img className="wordmark" src="pearl.png" alt="Pearl Tours" /></a>
-    <nav aria-label="Main navigation">
-      <a href="tours.html">Our tours</a><a href="experiences.html">Experiences</a><a href="about.html" aria-current={activePage === 'about' ? 'page' : undefined}>About us</a>
-      <a className="nav-plan" href="contact.html">Plan my trip</a>
-    </nav>
-  </header>
-}
 
 function FeaturedTours() {
   const featured = ['natures-treasures', 'eco', 'south-coast'].flatMap(slug => tours.filter(tour => tour.slug === slug))
@@ -144,7 +128,7 @@ export function useScrollPanels() {
 export default function Home() {
   const story = useScrollPanels()
   return <div className="pearl-home">
-    <HomeNavigation />
+    <SiteNavigation overlay />
     <main ref={story} className="home-story">
       <Hero />
       <FeaturedTours />

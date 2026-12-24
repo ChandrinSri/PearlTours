@@ -1,5 +1,6 @@
 import { TOUR_CATEGORIES } from './tourCatalogue'
 import Footer from './Footer'
+import SiteNavigation from './SiteNavigation'
 import TourGrid from './TourGrid'
 import { tours } from './data'
 
@@ -8,10 +9,7 @@ export default function Tours() {
   const selected = TOUR_CATEGORIES.find(item => item.id === initialCategory)
   const matches = tours.filter(tour => tour.categoryId === selected?.id)
   return <>
-    <header className="about-header">
-      <a href="index.html">Pearl Tours</a>
-      <nav aria-label="Main navigation"><a href="tours.html" aria-current="page">Our tours</a> <a href="experiences.html">Experiences</a> <a href="about.html">About us</a> <a href="contact.html">Contact us</a></nav>
-    </header>
+    <SiteNavigation activePage="tours" />
     <main className="tour-catalogue">
       <div className="catalogue-banner">
         <img src={selected?.heroImage ?? 'ella.jpg'} alt="" />

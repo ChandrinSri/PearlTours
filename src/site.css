@@ -58,7 +58,7 @@ header nav { display:flex; gap:1rem; align-items:center }
 .tour-catalogue h1 { font-size:clamp(3rem,7vw,5rem) }
 .tour-filters { display:flex; flex-wrap:wrap; gap:1rem; margin-top:2rem }
 .tour-filters select { font:inherit; padding:.45rem; border-radius:.35rem }
-body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);background:#123B5D}.hero header,.about-header,.site-footer{background:#123B5D;color:white}.hero header{padding:.8rem 5vw;border:0}.wordmark{width:clamp(125px,14vw,190px);display:block}.hero nav a{text-decoration:none}.hero nav a:last-child{border:1px solid #D6B875;border-radius:6px;padding:.4rem .75rem;color:#f6d98b}.intro{padding:3rem 6vw}.intro h1{font-size:clamp(3.5rem,7vw,7rem)}.cta{background:#36B6B0;color:#082b40;border-radius:6px;font-weight:650}.hero::after{background:linear-gradient(90deg,#051d30df,transparent 85%)}#featured{padding:3rem 6vw}.tour-grid img{border-radius:8px}.why,#experiences{background:#f1ece1}@media(max-width:550px){.hero header{justify-content:center}.hero nav{font-size:.9rem}}
+body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);background:#123B5D}.hero header,.about-header,.site-footer{background:#123B5D;color:white}.hero header{padding:.8rem 5vw;border:0}.wordmark{width:clamp(125px,14vw,190px);display:block}.hero nav a{text-decoration:none}.intro{padding:3rem 6vw}.intro h1{font-size:clamp(3.5rem,7vw,7rem)}.cta{background:#36B6B0;color:#082b40;border-radius:6px;font-weight:650}.hero::after{background:linear-gradient(90deg,#051d30df,transparent 85%)}#featured{padding:3rem 6vw}.tour-grid img{border-radius:8px}.why,#experiences{background:#f1ece1}@media(max-width:550px){.hero header{justify-content:center}.hero nav{font-size:.9rem}}
 .experience-card{display:block;text-decoration:none}.experience-card:hover h3,.experience-card:focus-visible h3{text-decoration:underline}.exp-categories,.exp-gallery{display:flex;gap:1rem;flex-wrap:wrap}.exp-group{margin:3rem 0}.exp-group h2{font-size:2.2rem}.exp-group p{max-width:72ch}.exp-cover{width:min(100%,48rem);max-height:23rem;object-fit:cover}.exp-gallery img{width:min(16rem,100%);height:10rem;object-fit:cover}
 .collection{margin-top:2.5rem}.collection h2{font-size:clamp(1.7rem,3vw,2.5rem)}.collection .experience-card,.collection article{background:#fff;border-radius:.8rem;padding:1rem}.collection .experience-card h2{font-size:1.6rem;margin:.6rem 0}.experience-card:hover h2{text-decoration:underline}
 .category-intro img{width:100%;max-height:24rem;object-fit:cover}.tour-catalogue .experience-card h2{font-size:1.6rem;margin:.6rem 0}
@@ -95,7 +95,7 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 .trip-days p { margin-top: 0 }
 @media (min-width: 60rem) {
   .detail-columns { grid-template-columns: minmax(0,2fr) minmax(0,1fr) }
-  .detail-columns aside { align-self: start; position: sticky; top: 1rem }
+  .detail-columns aside { align-self: start; position: sticky; top: calc(var(--site-nav-height, 100px) + 1rem) }
 }
 
 .activity-content { max-width: 80rem; margin: auto; padding: clamp(1rem,4vw,3rem) }
@@ -133,14 +133,17 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 
 /* Pearl homepage — the content panels layer over the cinematic opening. */
 .pearl-home { background: #071c30; color: #123b5d }
-.home-nav { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; padding: .8rem max(4vw,1.25rem); min-height: 76px; border: 0; color: white; background: linear-gradient(#071c30bb,transparent); transition: background .25s ease }
-.home-nav.is-scrolled { background: #0b2942; backdrop-filter: blur(14px); box-shadow: 0 2px 20px #071c3024 }
-.home-nav .wordmark { width: clamp(130px,15vw,198px) }
-.home-nav nav { flex-wrap: wrap; gap: clamp(.6rem,2vw,2rem) }
-.home-nav nav a { color: white; text-decoration: none; font-weight: 500 }
-.home-nav nav a:hover { color: #d6b875 }
-.home-nav .nav-plan { color: #123b5d; background: #d6b875; padding: .55rem 1.1rem; border-radius: 2rem; font-weight: 650 }
-.home-nav .nav-plan:hover { color: #123b5d; background: #ecdaa4 }
+.site-navigation { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem max(4vw,1.25rem); min-height: 76px; border: 0; color: white; background: #0b2942; z-index: 30 }
+.site-navigation-sticky { position: sticky; top: 0; box-shadow: 0 2px 18px #071c301c }
+.site-navigation.home-nav { position: fixed; inset: 0 0 auto; background: linear-gradient(#071c30bb,transparent); transition: background .25s ease }
+.site-navigation.home-nav.is-scrolled { background: #0b2942; backdrop-filter: blur(14px); box-shadow: 0 2px 20px #071c3024 }
+.site-navigation .wordmark { width: clamp(130px,15vw,198px) }
+.site-navigation nav { flex-wrap: wrap; justify-content: center; gap: clamp(.6rem,2vw,2rem) }
+.site-navigation nav a { color: white; text-decoration: none; font-weight: 500; white-space: nowrap }
+.site-navigation nav a:hover { color: #f0d9a4 }
+.site-navigation nav a[aria-current="page"] { color: #f0d9a4; text-decoration: underline; text-decoration-color: #d6b875; text-decoration-thickness: 2px; text-underline-offset: .4em }
+.site-navigation a:focus-visible { outline: 2px solid #d6b875; outline-offset: 4px }
+#itineraries { scroll-margin-top: calc(var(--site-nav-height, 100px) + 1rem) }
 .home-story { position: relative; isolation: isolate; --home-nav-height: 76px; --home-viewport-height: 100svh; --panel-radius: clamp(1.5rem,4vw,3.7rem); --panel-hold: clamp(120px,24svh,240px) }
 .pearl-home .hero { min-height: 100svh; position: relative; justify-content: center; padding: 9rem 6vw 6rem; background: #123b5d }
 .pearl-home .hero::after { background: linear-gradient(90deg,#06192be6 0%,#071c3066 55%,#071c3010 100%),linear-gradient(0deg,#05182b99,transparent 38%) }
@@ -231,9 +234,8 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 }
 @media (max-width: 48rem) {
   .home-story { --panel-hold: clamp(80px,17svh,150px) }
-  .home-nav { flex-wrap: wrap; justify-content: center; gap: .6rem; padding: .65rem 1rem }
-  .home-nav nav { width: 100%; justify-content: center; gap: .65rem; font-size: .9rem }
-  .home-nav .nav-plan { padding: .38rem .7rem }
+  .site-navigation { flex-wrap: wrap; justify-content: center; gap: .6rem; padding: .65rem 1rem }
+  .site-navigation nav { width: 100%; justify-content: center; gap: .65rem; font-size: .85rem }
   .pearl-home .hero { position: relative; min-height: 92svh; padding: 9rem 1.3rem 6rem }
   .pearl-home .intro h1 { font-size: clamp(3.05rem,11vw,5.5rem) }
   .home-scroll { left: 1.3rem; bottom: 3.5rem }
@@ -254,20 +256,14 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 }
 
 /* Pearl trip enquiry */
-.pearl-contact { background: #f9f4e9; color: #123b5d; --contact-nav-height: 90px }
-.contact-navigation { position: sticky; top: 0; z-index: 30; background: #0b2942; box-shadow: 0 2px 18px #071c301c; padding: .8rem max(4vw,1.25rem); border: 0; gap: 1rem }
-.contact-navigation .wordmark { width: clamp(130px,15vw,198px) }
-.contact-navigation nav { flex-wrap: wrap; justify-content: center; gap: clamp(.6rem,2vw,2rem) }
-.contact-navigation nav a { text-decoration: none; font-weight: 500 }
-.contact-navigation .contact-nav-active { color: #f0d9a4; text-decoration: underline; text-decoration-color: #d6b875; text-decoration-thickness: 2px; text-underline-offset: .4em }
-.contact-navigation nav a:hover { color: #f0d9a4 }
+.pearl-contact { background: #f9f4e9; color: #123b5d }
 .contact-hero { background: #0b2942; color: white; padding: clamp(2.8rem,6vw,5.5rem) 0 clamp(4.5rem,8vw,7rem) }
 .contact-hero-inner { max-width: 78rem; margin: auto; padding-inline: clamp(1.25rem,5vw,4rem) }
 .contact-hero h1 { font-size: clamp(2.8rem,6vw,5.5rem); letter-spacing: -.035em; max-width: 18ch }
 .contact-hero p { font-size: clamp(1rem,1.6vw,1.15rem); max-width: 52ch; margin: 1.25rem 0 0; color: #e9f3f3 }
 .contact-layout { position: relative; max-width: 78rem; margin: -2.1rem auto 0; padding: 0 clamp(1.25rem,5vw,4rem) clamp(3rem,6vw,5rem); display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: clamp(1.2rem,3vw,2.4rem); align-items: start }
 .contact-form-card { min-width: 0; background: #fffdf8; padding: clamp(1.25rem,3vw,2.75rem); border-radius: 1.2rem; box-shadow: 0 12px 38px #123b5d12; border: 1px solid #e8e2d6 }
-.contact-form-card h2 { font-size: clamp(2rem,3vw,2.7rem); margin: 0; letter-spacing: -.025em; scroll-margin-top: calc(var(--contact-nav-height) + 1rem); outline: none }
+.contact-form-card h2 { font-size: clamp(2rem,3vw,2.7rem); margin: 0; letter-spacing: -.025em; scroll-margin-top: calc(var(--site-nav-height, 100px) + 1rem); outline: none }
 .trip-enquiry { gap: 1.5rem }
 .trip-enquiry[hidden] { display: none }
 .contact-help { font-size: .9rem; color: #526a76; margin: 0 }
@@ -292,7 +288,7 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 .contact-form-actions { display: grid; gap: .8rem; border-top: 1px solid #e0d9c9; padding-top: 1.35rem }
 .trip-enquiry .home-primary,.contact-review .home-primary { background: #36b6b0; color: #082b40; border: 0; border-radius: 2rem; display: inline-flex; justify-content: center; gap: .8rem; font: inherit; font-weight: 650; padding: .85rem 1.4rem; justify-self: stretch }
 .trip-enquiry .home-primary:hover,.contact-review .home-primary:hover { background: #70d1cb }
-.contact-aside { min-width: 0; display: grid; gap: 1.25rem; position: sticky; top: calc(var(--contact-nav-height) + 1.25rem) }
+.contact-aside { min-width: 0; display: grid; gap: 1.25rem; position: sticky; top: calc(var(--site-nav-height, 100px) + 1.25rem) }
 .contact-trip-card { background: #123b5d; color: white; border-radius: 1.2rem; overflow: hidden; box-shadow: 0 12px 30px #123b5d12 }
 .contact-trip-card img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover }
 .contact-trip-copy { padding: 1.5rem }
@@ -321,9 +317,6 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
   .contact-trip-card img { height: 100%; aspect-ratio: auto }
   .contact-trip-copy { padding: .9rem }
   .contact-next { display: none }
-  .contact-navigation { justify-content: center; flex-wrap: wrap; gap: .6rem }
-  .contact-navigation nav { gap: .65rem; font-size: .85rem }
-  .contact-navigation nav { width: 100% }
 }
 @media (max-width: 27rem) {
   .contact-fields,.contact-review-list > div { grid-template-columns: minmax(0,1fr); gap: .4rem }
@@ -332,7 +325,6 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 }
 
 /* About Pearl Tours — shared scroll panels, distinct editorial layouts. */
-.pearl-about .home-nav a[aria-current="page"] { color: #e2cb91; text-decoration: underline; text-underline-offset: .4rem }
 .pearl-about .about-hero::after { background: linear-gradient(90deg,#06192beb 0%,#06192b9e 52%,#06192b22 100%),linear-gradient(0deg,#06192b9c,transparent 45%) }
 .pearl-about .about-hero .home-hero-copy { max-width: 71rem }
 .pearl-about .about-hero h1 { font-size: clamp(3rem,6.8vw,7rem); text-wrap: balance }

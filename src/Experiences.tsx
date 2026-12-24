@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Footer from './Footer'
+import SiteNavigation from './SiteNavigation'
 import { catalogue } from './experienceCatalogue'
 
 type Experience = typeof catalogue[number]
@@ -84,9 +85,7 @@ export default function Experiences() {
   }, [selected])
   const filtered = catalogue.filter(item => category === 'All' || item.category === category)
   return <>
-    <header className="about-header"><a href="index.html">Pearl Tours</a>
-      <nav aria-label="Main navigation"><a href="tours.html">Our tours</a><a href="experiences.html" aria-current="page">Experiences</a><a href="about.html">About us</a><a href="contact.html">Contact us</a></nav>
-    </header>
+    <SiteNavigation activePage="experiences" />
     {selected ? <ExperienceDetail item={selected} /> : <main className="activity-catalogue">
       <div className="detail-hero">
         <img src="https://images.unsplash.com/photo-1564760055775-d63b17a55c44?auto=format&fit=crop&w=1600&q=80" alt="" />

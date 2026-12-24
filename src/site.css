@@ -130,3 +130,108 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 .activity-related img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: .4rem }
 .about-header nav,.hero nav { flex-wrap: wrap; justify-content: center }
 @media (max-width: 42rem) { .about-header { flex-wrap: wrap; justify-content: center; gap: .75rem } }
+
+/* Pearl homepage — the content panels layer over the cinematic opening. */
+.pearl-home { background: #071c30; color: #123b5d }
+.home-nav { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; padding: .8rem max(4vw,1.25rem); min-height: 76px; border: 0; color: white; background: linear-gradient(#071c30bb,transparent); transition: background .25s ease }
+.home-nav.is-scrolled { background: #0b2942f5; backdrop-filter: blur(14px); box-shadow: 0 2px 20px #071c3024 }
+.home-nav .wordmark { width: clamp(130px,15vw,198px) }
+.home-nav nav { flex-wrap: wrap; gap: clamp(.6rem,2vw,2rem) }
+.home-nav nav a { color: white; text-decoration: none; font-weight: 500 }
+.home-nav nav a:hover { color: #d6b875 }
+.home-nav .nav-plan { color: #123b5d; background: #d6b875; padding: .55rem 1.1rem; border-radius: 2rem; font-weight: 650 }
+.home-nav .nav-plan:hover { color: #123b5d; background: #ecdaa4 }
+.home-story { position: relative; isolation: isolate }
+.pearl-home .hero { min-height: 100svh; position: sticky; top: 0; justify-content: center; padding: 9rem 6vw 6rem; background: #123b5d }
+.pearl-home .hero::after { background: linear-gradient(90deg,#06192be6 0%,#071c3066 55%,#071c3010 100%),linear-gradient(0deg,#05182b99,transparent 38%) }
+.pearl-home .home-hero-copy { padding: 0; max-width: 52rem; animation: pearl-enter .85s ease both }
+.pearl-home .intro h1 { font-size: clamp(3.7rem,8vw,7.7rem); line-height: .98; letter-spacing: -.045em; text-wrap: balance }
+.pearl-home .intro p { margin: 1.5rem 0 2rem; font-size: clamp(1rem,1.65vw,1.2rem); max-width: 43ch }
+.pearl-home .home-kicker { font-size: .82rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; margin: 0 0 .8rem; color: #866a36 }
+.pearl-home .intro .home-kicker { font-size: .82rem; margin: 0 0 1rem; max-width: none }
+.pearl-home .hero .home-kicker,.home-tours .home-kicker,.home-plan .home-kicker { color: #e2cb91 }
+.home-hero-actions { display: flex; gap: .7rem; flex-wrap: wrap }
+.home-button { display: inline-flex; align-items: center; justify-content: center; border-radius: 2rem; padding: .75rem 1.4rem; text-decoration: none; font-weight: 650; font-size: 1rem; border: 1px solid transparent; transition: background .2s,color .2s }
+.home-primary { background: #36b6b0; color: #082b40 }
+.home-primary:hover { background: #70d1cb }
+.light-outline { color: white; border-color: #ffffff8c }
+.light-outline:hover { background: #ffffff20 }
+.dark-outline { color: #123b5d; border-color: #123b5d }
+.dark-outline:hover { background: #123b5d; color: white }
+.home-scroll { position: absolute; bottom: 4rem; left: 6vw; display: flex; align-items: center; gap: .6rem; text-decoration: none; color: white; font-size: .9rem }
+.home-scroll span { font-size: 1.5rem; line-height: 1 }
+.pearl-home .hero button { bottom: 4rem; right: 4vw }
+.home-panel { position: relative; border-radius: clamp(1.5rem,4vw,3.7rem) clamp(1.5rem,4vw,3.7rem) 0 0; margin-top: -2.2rem; padding: clamp(3.5rem,6vw,6rem) 0 5rem; box-shadow: 0 -10px 40px #071c3020; scroll-margin-top: 90px }
+.home-inner { max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem,5vw,4rem) }
+.home-section-heading { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,.8fr); gap: 2rem; align-items: end; margin-bottom: 2rem }
+.home-section-heading p:last-child { margin: 0; max-width: 42ch }
+.home-section-heading h2,.home-why h2,.home-plan h2,.pearl-home #experiences h2 { font-size: clamp(2.5rem,5vw,4.75rem); line-height: 1.06; letter-spacing: -.035em; margin: 0 }
+.home-tours { background: #123b5d; color: #fff }
+.pearl-home #featured,.pearl-home #tours { padding: clamp(3.5rem,6vw,6rem) 0 5rem }
+.home-tour-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.15rem; margin-bottom: 2rem }
+.home-tour-card { position: relative; min-width: 0; min-height: 28rem; border-radius: 1rem; overflow: hidden; display: flex; flex-direction: column; justify-content: end; text-decoration: none; color: white; background: #0a263e; isolation: isolate }
+.home-tour-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .55s ease }
+.home-tour-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#06192bf5,#06192ba8 42%,transparent 83%); z-index: -1 }
+.home-tour-card:hover img,.home-tour-card:focus-visible img { transform: scale(1.045) }
+.home-tour-copy { padding: 1.4rem; display: flex; flex-direction: column; gap: .55rem }
+.home-tour-copy small { color: #ead6a2; font-weight: 600 }
+.home-tour-copy h3 { font: 1.9rem/1.12 Georgia,serif; margin: 0 }
+.home-tour-copy p { margin: 0; font-size: .95rem }
+.home-tour-copy span { margin-top: .5rem; color: #b4f2ed; text-decoration: underline; text-underline-offset: .25em }
+.home-interests { background: #f9f4e9 }
+.home-interest-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .75rem }
+.home-interest-grid a { display: flex; gap: .7rem; align-items: center; border: 1px solid #d4d9d5; border-radius: .7rem; padding: .55rem; min-width: 0; text-decoration: none; background: #fffdf7; transition: border-color .2s,background .2s }
+.home-interest-grid a:hover { border-color: #36b6b0; background: #e5f3f2 }
+.home-interest-grid img { width: 4rem; height: 4rem; flex: none; object-fit: cover; border-radius: .4rem }
+.home-interest-grid strong { display: block; font-size: .95rem; line-height: 1.25; overflow-wrap: anywhere }
+.home-interest-grid small { display: block; color: #526a76; margin-top: .3rem }
+.home-why { background: #d6edE9 }
+.home-why-inner { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(1.75rem,5vw,5rem) }
+.home-why-image { border-radius: 1.2rem; overflow: hidden; aspect-ratio: 5/4; background: #123b5d }
+.home-why-image img { display: block; width: 100%; height: 100%; object-fit: cover }
+.home-why-copy p:not(.home-kicker) { max-width: 48ch; font-size: 1.06rem }
+.home-why-copy .home-button { margin-top: .7rem }
+.home-experiences { background: #fffaf1 }
+.pearl-home #experiences { padding: 0 clamp(1.25rem,5vw,4rem); max-width: 80rem; margin-inline: auto; background: transparent }
+.pearl-home #experiences h2 { margin-bottom: 2rem }
+.pearl-home .activity-card { border: 1px solid #e4e1d8; box-shadow: 0 7px 24px #123b5d0a }
+.pearl-home #experiences > .activity-discover { display: inline-flex; padding: .75rem 1.4rem; border-radius: 2rem; border: 1px solid #123b5d; text-decoration: none; margin-top: 1.5rem }
+.home-plan { background: #123b5d; color: white; text-align: center }
+.home-plan h2 { max-width: 19ch; margin: 0 auto 2.5rem }
+.home-plan-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin-bottom: 2rem }
+.home-plan-steps div { border-top: 1px solid #d6b87580; padding: 1.25rem; text-align: left }
+.home-plan-steps h3 { font: 1.6rem Georgia,serif; color: #f0d9a4; margin: 0 0 .5rem }
+.home-plan-steps p { margin: 0 }
+.pearl-home .site-footer { background: #071c30 }
+@keyframes pearl-enter { from { opacity: .65; transform: translateY(18px) } to { opacity: 1; transform: translateY(0) } }
+.home-story .has-entered { animation: pearl-enter .7s ease both }
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .home-panel { position: sticky; top: var(--panel-top,0px) }
+}
+@media (max-width: 63.99rem) {
+  .home-interest-grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .home-tour-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .home-tour-card { min-height: 24rem }
+}
+@media (max-width: 48rem) {
+  .home-nav { flex-wrap: wrap; justify-content: center; gap: .6rem; padding: .65rem 1rem }
+  .home-nav nav { width: 100%; justify-content: center; gap: .65rem; font-size: .9rem }
+  .home-nav .nav-plan { padding: .38rem .7rem }
+  .pearl-home .hero { position: relative; min-height: 92svh; padding: 9rem 1.3rem 6rem }
+  .pearl-home .intro h1 { font-size: clamp(3.05rem,11vw,5.5rem) }
+  .home-scroll { left: 1.3rem; bottom: 3.5rem }
+  .pearl-home .hero button { bottom: 3.5rem }
+  .home-section-heading,.home-why-inner,.home-plan-steps { grid-template-columns: 1fr; gap: 1rem }
+  .home-tour-grid { grid-template-columns: 1fr }
+  .home-tour-card { min-height: 23rem }
+  .home-interest-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .home-interest-grid a { flex-direction: column; align-items: stretch }
+  .home-interest-grid img { width: 100%; height: auto; aspect-ratio: 16/9 }
+  .home-interest-grid strong { font-size: .9rem }
+  .home-panel,.pearl-home #featured,.pearl-home #tours { scroll-margin-top: 132px; padding-bottom: 3.75rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pearl-home .hero,.home-panel { position: relative; top: auto }
+  .pearl-home .home-hero-copy,.home-story .has-entered { animation: none }
+  .home-tour-card img,.home-button,.home-nav { transition: none }
+}

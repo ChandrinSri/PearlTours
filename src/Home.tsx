@@ -73,13 +73,16 @@ function PlanTrip() {
   </section>
 }
 
-export function useScrollPanels() {
+export function useScrollPanels(revealFooter = false) {
   const story = useRef<HTMLElement>(null)
   useEffect(() => {
     const root = story.current
     if (!root) return
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const nav = document.querySelector<HTMLElement>('.home-nav')
+    const footer = revealFooter && root.nextElementSibling instanceof HTMLElement
+      ? root.nextElementSibling : null
+    const page = root.parentElement
     const panels = Array.from(root.querySelectorAll<HTMLElement>(':scope > .hero, :scope > .home-panel'))
     const updatePins = () => {
       const navHeight = nav?.getBoundingClientRect().height ?? 76
@@ -87,6 +90,12 @@ export function useScrollPanels() {
       root.style.setProperty('--home-nav-height', navHeight + 'px')
       root.style.setProperty('--home-viewport-height', viewport + 'px')
       root.toggleAttribute('data-stacked', !motion.matches)
+      // Extend the sticky containing block behind the footer, then offset the
+      // footer by the same measured height. This adds no empty scroll space.
+      const footerReveal = Boolean(footer && !motion.matches)
+      if (footerReveal && footer) page?.style.setProperty('--home-footer-height', footer.offsetHeight + 'px')
+      else page?.style.removeProperty('--home-footer-height')
+      root.toggleAttribute('data-footer-reveal', footerReveal)
       if (motion.matches) return
       for (const panel of panels) {
         // Once a panel settles, its bottom fills the viewport. Short panels
@@ -101,6 +110,7 @@ export function useScrollPanels() {
     const sizeObserver = new ResizeObserver(updatePins)
     panels.forEach(panel => sizeObserver.observe(panel))
     if (nav) sizeObserver.observe(nav)
+    if (footer) sizeObserver.observe(footer)
     window.addEventListener('resize', updatePins)
     motion.addEventListener('change', updatePins)
     updatePins()
@@ -120,13 +130,15 @@ export function useScrollPanels() {
       window.removeEventListener('resize', updatePins)
       motion.removeEventListener('change', updatePins)
       root.removeAttribute('data-stacked')
+      root.removeAttribute('data-footer-reveal')
+      if (footer) page?.style.removeProperty('--home-footer-height')
     }
-  }, [])
+  }, [revealFooter])
   return story
 }
 
 export default function Home() {
-  const story = useScrollPanels()
+  const story = useScrollPanels(true)
   return <div className="pearl-home">
     <SiteNavigation overlay />
     <main ref={story} className="home-story">
@@ -134,8 +146,8 @@ export default function Home() {
       <FeaturedTours />
       <Interests />
       <WhyPearl />
-      <div className="home-panel home-experiences"><FeaturedExperiences /></div>
       <PlanTrip />
+      <div className="home-panel home-experiences home-finale"><FeaturedExperiences /></div>
     </main>
     <Footer />
   </div>

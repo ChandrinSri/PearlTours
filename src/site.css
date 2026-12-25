@@ -438,3 +438,18 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
   .footer-links a { display: inline-block; padding-block: .18rem }
   .footer-bottom { flex-direction: column; align-items: start }
 }
+
+/* The final story panel hands straight into the footer.
+   Keep the incoming scroll hold, but don't reserve another viewport of empty
+   space below its CTA. The footer overlaps its edge just enough to hide the
+   seam at the rounded corners. */
+.pearl-home { --footer-overlap: clamp(1rem, 2.2vw, 1.75rem) }
+.home-story > .home-plan:last-child {
+  padding-bottom: calc(clamp(2.25rem, 4vw, 3.25rem) + var(--footer-overlap));
+}
+.home-story[data-stacked] > .home-panel.home-plan:last-child {
+  min-height: 0;
+}
+.pearl-home > .site-footer {
+  margin-top: calc(-1 * var(--footer-overlap));
+}

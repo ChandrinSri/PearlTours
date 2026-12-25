@@ -162,7 +162,6 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 .home-tour-card { position: relative; min-width: 0; min-height: 28rem; border-radius: 1rem; overflow: hidden; display: flex; flex-direction: column; justify-content: end; text-decoration: none; color: white; background: #0a263e; isolation: isolate }
 .home-tour-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .55s ease }
 .home-tour-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#06192bf5,#06192ba8 42%,transparent 83%); z-index: -1 }
-.home-tour-card:hover img,.home-tour-card:focus-visible img { transform: scale(1.045) }
 .home-tour-copy { padding: 1.4rem; display: flex; flex-direction: column; gap: .55rem }
 .home-tour-copy small { color: #ead6a2; font-weight: 600 }
 .home-tour-copy h3 { font: 1.9rem/1.12 Georgia,serif; margin: 0 }
@@ -171,7 +170,6 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 .home-interests { background: #f9f4e9 }
 .home-interest-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .75rem }
 .home-interest-grid a { display: flex; gap: .7rem; align-items: center; border: 1px solid #d4d9d5; border-radius: .7rem; padding: .55rem; min-width: 0; text-decoration: none; background: #fffdf7; transition: border-color .2s,background .2s }
-.home-interest-grid a:hover { border-color: #36b6b0; background: #e5f3f2 }
 .home-interest-grid img { width: 4rem; height: 4rem; flex: none; object-fit: cover; border-radius: .4rem }
 .home-interest-grid strong { display: block; font-size: .95rem; line-height: 1.25; overflow-wrap: anywhere }
 .home-interest-grid small { display: block; color: #526a76; margin-top: .3rem }
@@ -610,8 +608,90 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 .catalogue-trip-link { align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; gap: .65rem; margin-top: auto; min-height: 44px; padding: .6rem 1rem; background: #123b5d; color: #fff; border-radius: .5rem; text-decoration: none; font-size: .9rem; font-weight: 650; }
 .catalogue-trip-link:hover { background: #1b5871; }
 .catalogue-trip-link:focus-visible { outline: 2px solid #36b6b0; outline-offset: 3px; }
+/* Shared interactive card motion — keep grid dimensions and scroll entrances intact. */
 @media (prefers-reduced-motion: no-preference) {
-  .catalogue-trip-card, .catalogue-trip-photo img { transition: transform .3s ease, box-shadow .3s ease; }
-  .catalogue-trip-card:hover { transform: translateY(-3px); box-shadow: 0 9px 24px #123b5d18; }
-  .catalogue-trip-card:hover .catalogue-trip-photo img { transform: scale(1.035); }
+  .home-tour-card,
+  .home-interest-grid a,
+  .category-picker a,
+  .tour-catalogue .collection .catalogue-trip-card,
+  .activity-card,
+  .activity-related a,
+  .tour-related-card li a {
+    translate: 0 var(--card-lift, 0px);
+    transition: translate .28s cubic-bezier(.2,.75,.25,1), box-shadow .28s ease, border-color .28s ease, background-color .28s ease;
+  }
+  .home-tour-card img,
+  .category-picker img,
+  .catalogue-trip-photo img,
+  .activity-picture img {
+    transform: scale(var(--card-zoom, 1));
+    transition: transform .55s cubic-bezier(.2,.75,.25,1);
+  }
+  .home-tour-card,
+  .category-picker a,
+  .activity-card,
+  .tour-catalogue .collection .catalogue-trip-card {
+    box-shadow: var(--card-shadow, 0 4px 16px #123b5d08);
+  }
+  .pearl-home .home-tour-card,
+  .pearl-home .activity-card {
+    box-shadow: var(--card-shadow, 0 7px 24px #071c3014);
+  }
+  .home-interest-grid a {
+    box-shadow: var(--card-shadow, none);
+    border-color: var(--card-border, #d4d9d5);
+    background-color: var(--card-background, #fffdf7);
+  }
+  .home-tour-copy span,
+  .activity-discover,
+  .catalogue-trip-link {
+    transition: color .2s ease, background-color .2s ease, text-decoration-color .2s ease;
+  }
+  .catalogue-trip-link span {
+    display: inline-block;
+    transform: translateX(var(--card-arrow, 0px));
+    transition: transform .25s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .home-tour-card:hover,
+    .home-interest-grid a:hover,
+    .category-picker a:hover,
+    .catalogue-trip-card:hover,
+    .activity-card:hover,
+    .activity-related a:hover,
+    .tour-related-card li a:hover {
+      --card-lift: -5px;
+      --card-zoom: 1.065;
+      --card-shadow: 0 12px 28px #123b5d30;
+      --card-border: #36b6b0;
+      --card-background: #e5f3f2;
+      --card-arrow: 4px;
+    }
+    .activity-card:hover .activity-discover { color: #197b78; }
+    .home-tour-card:hover .home-tour-copy span { color: #f0d9a4; }
+  }
+  .home-tour-card:focus-visible,
+  .home-interest-grid a:focus-visible,
+  .category-picker a:focus-visible,
+  .catalogue-trip-card:has(:focus-visible),
+  .activity-card:has(:focus-visible),
+  .activity-related a:focus-visible,
+  .tour-related-card li a:focus-visible {
+    --card-lift: -3px;
+    --card-zoom: 1.045;
+    --card-shadow: 0 10px 24px #123b5d28;
+    --card-border: #36b6b0;
+    --card-background: #e5f3f2;
+    --card-arrow: 4px;
+  }
 }
+/* Visible feedback also works with a keyboard or reduced-motion preference. */
+.home-tour-card:focus-visible,
+.home-interest-grid a:focus-visible,
+.activity-card a:focus-visible,
+.activity-related a:focus-visible,
+.tour-related-card li a:focus-visible {
+  outline: 2px solid #36b6b0;
+  outline-offset: 3px;
+}
+.activity-picture:focus-visible { outline-offset: -4px; }

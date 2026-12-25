@@ -453,3 +453,28 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 .pearl-home > .site-footer {
   margin-top: calc(-1 * var(--footer-overlap));
 }
+
+/* Experiences is the final homepage chapter. Unlike the earlier story
+   panels, its content fades into view without a separate upward animation.
+   The measured footer space extends the sticky range, not the visible gap. */
+.pearl-home .home-finale {
+  padding-block: clamp(2.5rem, 4.5vw, 4.5rem) calc(clamp(2.25rem, 4vw, 3.25rem) + var(--footer-overlap));
+}
+@keyframes pearl-final-appear {
+  from { opacity: .55 }
+  to { opacity: 1 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-story .home-finale .has-entered {
+    animation: pearl-final-appear .55s ease both;
+  }
+  .home-story[data-footer-reveal]::after {
+    content: "";
+    display: block;
+    height: max(0px, calc(var(--home-footer-height, 0px) - var(--footer-overlap)));
+  }
+  .pearl-home > .home-story[data-footer-reveal] + .site-footer {
+    margin-top: calc(-1 * var(--home-footer-height, 0px));
+    z-index: 2;
+  }
+}

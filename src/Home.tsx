@@ -8,12 +8,12 @@ import { tours } from './data'
 import { TOUR_CATEGORIES } from './tourCatalogue'
 
 function FeaturedTours() {
-  const featured = ['natures-treasures', 'eco', 'south-coast'].flatMap(slug => tours.filter(tour => tour.slug === slug))
+  const featured = ['festival-1', 'cultural', 'south-coast'].flatMap(slug => tours.filter(tour => tour.slug === slug))
   return <section id="featured" className="home-panel home-tours">
     <div className="home-inner">
       <div className="home-section-heading" data-reveal>
         <div><p className="home-kicker">Curated Sri Lankan journeys</p><h2>Find your journey.</h2></div>
-        <p>Take the scenic route, discover extraordinary wildlife or slow down by the coast. Find an itinerary that feels right for you.</p>
+        <p>Discover vibrant traditions, explore ancient kingdoms or slow down by the coast. Find an itinerary that feels right for you.</p>
       </div>
       <div className="home-tour-grid">
         {featured.map(tour => <a className="home-tour-card" data-reveal href={'tours/' + tour.slug + '.html'} key={tour.slug}>

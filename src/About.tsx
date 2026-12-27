@@ -4,9 +4,7 @@ import { useScrollPanels } from './Home'
 import SiteNavigation from './SiteNavigation'
 import { catalogue } from './experienceCatalogue'
 
-// Set VITE_PEARL_GROUND_TEAM_PHOTO to a public direct image URL when the
-// approved team photograph is available (e.g. a Dropbox link with raw=1).
-const groundTeamPhoto = import.meta.env.VITE_PEARL_GROUND_TEAM_PHOTO?.trim()
+const groundTeamPhoto = import.meta.env.VITE_PEARL_GROUND_TEAM_PHOTO?.trim() || 'images/ground-team.webp'
 const photo = (id: string) => catalogue.find(item => item.id === id)?.image ?? 'ella.jpg'
 
 const reasons = [
@@ -50,11 +48,7 @@ export default function About() {
       <section className="home-panel about-ground" aria-labelledby="ground-heading">
         <div className="home-inner about-split">
           <figure className="about-team-photo" data-reveal>
-            {groundTeamPhoto ? <img src={groundTeamPhoto} alt="Pearl Tours' ground team in Sri Lanka" loading="lazy" /> :
-              <div className="about-team-placeholder">
-                <img src="ella.jpg" alt="" loading="lazy" />
-                <div><strong>Our Sri Lankan ground team</strong><small>Team photograph to be added</small></div>
-              </div>}
+            <img src={groundTeamPhoto} alt="A local guide sharing Sri Lanka's heritage with travellers" loading="lazy" width={1600} height={900} onError={event => { if (!event.currentTarget.src.endsWith('/images/ground-team.webp')) event.currentTarget.src = 'images/ground-team.webp' }} />
           </figure>
           <div className="about-copy" data-reveal>
             <p className="home-kicker">Our local support</p>

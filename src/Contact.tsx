@@ -5,7 +5,7 @@ import SiteNavigation from './SiteNavigation'
 import { tours } from './data'
 import { catalogue } from './experienceCatalogue'
 
-const inbox = import.meta.env.VITE_PEARL_ENQUIRY_EMAIL?.trim()
+import { companyPhone, companyPhoneHref, companyEmail as inbox, companyEmailHref, companyAddress, companyWhatsApp, companyWhatsAppHref } from './contactInfo'
 const experienceCategories = [...new Set(catalogue.map(item => item.category))]
 const accommodationOptions = [
   'No preference yet', 'Comfortable hotels', 'Boutique hotels & guesthouses',
@@ -336,6 +336,15 @@ export default function Contact() {
           <div className="contact-next"><h3>What happens next?</h3><p>Share your enquiry with Pearl Tours so we can discuss your plans, tailor the itinerary and work through the details together.</p></div>
         </aside>
       </div>
+      <section className="contact-direct" aria-labelledby="contact-direct-heading">
+        <h2 id="contact-direct-heading">Get in touch</h2>
+        <dl>
+          <div><dt>Call us</dt><dd><a href={companyPhoneHref}>{companyPhone}</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href={companyWhatsAppHref} target="_blank" rel="noopener noreferrer">{companyWhatsApp}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={companyEmailHref}>{inbox}</a></dd></div>
+          <div><dt>Our address</dt><dd>{companyAddress}</dd></div>
+        </dl>
+      </section>
     </main>
     <Footer />
   </div>

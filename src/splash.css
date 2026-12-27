@@ -1,0 +1,55 @@
+/* First-visit homepage intro; independent of the sticky page panels. */
+html.pearl-splash-active { overflow: hidden; }
+.pearl-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 48%, #174765 0%, #0d2e45 52%, #081f31 100%);
+  color: #fff;
+  opacity: 1;
+  transition: opacity .6s ease-in-out;
+}
+.pearl-splash-leaving { opacity: 0; }
+.pearl-splash-brand { text-align: center; animation: pearl-splash-rise .7s .12s ease-out both; }
+.pearl-splash-brand img { display: block; width: min(74vw, 22rem); height: auto; margin: 0 auto; object-fit: contain; }
+.pearl-splash-brand p {
+  margin: 1.35rem 0 0;
+  color: #f0d9a4;
+  font: 500 clamp(.72rem, 2.5vw, .95rem)/1.5 system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  animation: pearl-splash-rise .5s .45s ease-out both;
+}
+.pearl-splash-loader {
+  position: absolute;
+  bottom: max(2.5rem, calc(env(safe-area-inset-bottom) + 2rem));
+  left: 50%;
+  width: min(52vw, 13rem);
+  transform: translateX(-50%);
+  text-align: center;
+  animation: pearl-splash-fade .4s .6s ease both;
+}
+.pearl-splash-track { height: 3px; border-radius: 4px; overflow: hidden; background: #ffffff24; }
+.pearl-splash-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #36b6b0, #d6b875);
+  transform-origin: left;
+  animation: pearl-splash-progress 4.5s .15s cubic-bezier(.2,.75,.3,1) both;
+}
+.pearl-splash-leaving .pearl-splash-track span { animation: none; transform: scaleX(1); }
+.pearl-splash-loader p { margin: .8rem 0 0; color: #d8e2e7; font-size: .65rem; letter-spacing: .16em; text-transform: uppercase; }
+@keyframes pearl-splash-rise {
+  from { opacity: 0; transform: translateY(14px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pearl-splash-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pearl-splash-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .pearl-splash, .pearl-splash * { animation: none !important; transition: none !important; }
+}

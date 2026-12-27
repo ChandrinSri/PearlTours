@@ -27,7 +27,7 @@ export default function Hero() {
     const timer = window.setTimeout(stop, 4000)
     film.addEventListener('playing', reveal)
     film.addEventListener('error', stop)
-    film.src = 'https://raw.githubusercontent.com/ChandrinSri/kay-tours/main/public/images/hero.mp4'
+    film.src = 'images/hero.mp4'
     void film.play().catch(stop)
     return stop
   }, [])

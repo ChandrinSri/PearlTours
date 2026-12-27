@@ -1,16 +1,12 @@
 /// <reference types="vite/client" />
 import { TOUR_CATEGORIES } from './tourCatalogue'
 
-// Replace these placeholders through Vite environment variables before launch.
-// The enquiry email is shared with the Plan My Trip form.
-const phone = import.meta.env.VITE_PEARL_CONTACT_PHONE?.trim()
-const email = import.meta.env.VITE_PEARL_ENQUIRY_EMAIL?.trim()
-const location = import.meta.env.VITE_PEARL_LOCATION?.trim()
+import { companyPhone, companyPhoneHref, companyEmail, companyEmailHref, companyAddress, companyWhatsApp, companyWhatsAppHref } from './contactInfo'
 
 const platforms = [
   { name: 'Instagram', mark: 'IG', url: import.meta.env.VITE_PEARL_INSTAGRAM_URL?.trim() },
   { name: 'Facebook', mark: 'FB', url: import.meta.env.VITE_PEARL_FACEBOOK_URL?.trim() },
-  { name: 'WhatsApp', mark: 'WA', url: import.meta.env.VITE_PEARL_WHATSAPP_URL?.trim() },
+  { name: 'WhatsApp', mark: 'WA', url: companyWhatsAppHref },
   { name: 'YouTube', mark: 'YT', url: import.meta.env.VITE_PEARL_YOUTUBE_URL?.trim() },
 ]
 const featuredCategories = ['eco', 'beach', 'cultural', 'adventure', 'wellness', 'wedding']
@@ -33,7 +29,6 @@ function validLink(value?: string) {
 }
 
 export default function Footer({ basePath = '' }: { basePath?: string } = {}) {
-  const tel = phone?.replace(/[^+\d]/g, '')
   return <footer className="site-footer" id="site-footer">
     <div className="footer-inner">
       <div className="footer-top">
@@ -79,9 +74,10 @@ export default function Footer({ basePath = '' }: { basePath?: string } = {}) {
         <div className="footer-contact">
           <h3>Get in touch</h3>
           <dl>
-            <div><dt>Phone</dt><dd>{phone && tel && /\d/.test(tel) ? <a href={'tel:' + tel}>{phone}</a> : <span className="footer-placeholder">Phone number to be added</span>}</dd></div>
-            <div><dt>Email</dt><dd>{email ? <a href={'mailto:' + email}>{email}</a> : <span className="footer-placeholder">Email address to be added</span>}</dd></div>
-            <div><dt>Location</dt><dd>{location || <span className="footer-placeholder">Australia · Address to be added</span>}</dd></div>
+            <div><dt>Phone</dt><dd><a href={companyPhoneHref}>{companyPhone}</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href={companyWhatsAppHref} target="_blank" rel="noopener noreferrer">{companyWhatsApp}</a></dd></div>
+            <div><dt>Email</dt><dd><a href={companyEmailHref}>{companyEmail}</a></dd></div>
+            <div><dt>Location</dt><dd>{companyAddress}</dd></div>
           </dl>
         </div>
       </div>

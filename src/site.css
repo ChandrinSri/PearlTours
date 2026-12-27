@@ -695,3 +695,17 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
   outline-offset: 3px;
 }
 .activity-picture:focus-visible { outline-offset: -4px; }
+
+/* Preserve the supplied wide ground-team photograph without clipping travellers. */
+.about-team-photo { aspect-ratio: 16/9; }
+.about-team-photo > img { object-fit: contain; }
+
+.contact-direct { max-width: 76rem; margin: 0 auto clamp(2rem,5vw,4rem); padding: 0 clamp(1.25rem,4vw,3rem); }
+.contact-direct h2 { font-size: clamp(1.8rem,3vw,2.4rem); margin: 0 0 1.25rem; }
+.contact-direct dl { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; margin: 0; }
+.contact-direct dl > div { background: #fffdf9; border: 1px solid #123b5d18; border-radius: .8rem; padding: 1rem; min-width: 0; }
+.contact-direct dt { font-size: .82rem; font-weight: 700; color: #365469; margin-bottom: .35rem; }
+.contact-direct dd { margin: 0; overflow-wrap: anywhere; }
+.contact-direct a { text-underline-offset: .25em; }
+@media (max-width: 60rem) { .contact-direct dl { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 34rem) { .contact-direct dl { grid-template-columns: minmax(0,1fr); } }

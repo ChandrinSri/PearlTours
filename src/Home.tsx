@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import SplashScreen, { shouldShowSplash } from './SplashScreen'
 import Footer from './Footer'
 import SiteNavigation from './SiteNavigation'
 import Hero from './Hero'
@@ -139,16 +140,20 @@ export function useScrollPanels(revealFooter = false) {
 
 export default function Home() {
   const story = useScrollPanels(true)
-  return <div className="pearl-home">
-    <SiteNavigation overlay />
-    <main ref={story} className="home-story">
-      <Hero />
-      <FeaturedTours />
-      <Interests />
-      <WhyPearl />
-      <PlanTrip />
-      <div className="home-panel home-experiences home-finale"><FeaturedExperiences /></div>
-    </main>
-    <Footer />
-  </div>
+  const [showSplash, setShowSplash] = useState(shouldShowSplash)
+  return <>
+    <div className="pearl-home" inert={showSplash}>
+      <SiteNavigation overlay />
+      <main ref={story} className="home-story">
+        <Hero />
+        <FeaturedTours />
+        <Interests />
+        <WhyPearl />
+        <PlanTrip />
+        <div className="home-panel home-experiences home-finale"><FeaturedExperiences /></div>
+      </main>
+      <Footer />
+    </div>
+    {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
+  </>
 }

@@ -35,7 +35,7 @@ export default function About() {
           <div className="about-copy" data-reveal>
             <p className="home-kicker">Our story</p>
             <h2>Two countries.<br />One connection.</h2>
-            <p>Pearl Tours is an Australian-based family travel business with a deep connection to Sri Lanka. We help travellers discover the island through thoughtfully planned holidays, from its ancient cities and tea-covered hills to its wildlife and beautiful coastline.</p>
+            <p>Pearl Tours is an Australian-based travel company backed by in-depth local knowledge and established connections throughout Sri Lanka's tourism industry. We help travellers discover the island through thoughtfully planned holidays, from its ancient cities and tea-covered hills to its wildlife and beautiful coastline.</p>
             <p>We bring together personal communication in Australia and practical knowledge of Sri Lanka's tourism industry. Every journey begins with understanding what you want from your holiday.</p>
             <a className="home-button dark-outline" href="tours.html">Explore our tours</a>
           </div>

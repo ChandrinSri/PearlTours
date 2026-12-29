@@ -51,7 +51,7 @@ function WhyPearl() {
       <div className="home-why-copy" data-reveal>
         <p className="home-kicker">From Australia to the island</p>
         <h2 id="why-pearl">A journey with a personal touch.</h2>
-        <p>We are a family travel business based in Australia, backed by experienced local travel teams and strong ground support in Sri Lanka.</p>
+        <p>Based in Australia, Pearl Tours brings together experienced travel professionals and an established network of tourism partners across Sri Lanka.</p>
         <p>Tell us what you love, how you like to travel and the places you're drawn to. Together, we can shape a holiday around your interests.</p>
         <a className="home-button dark-outline" href="about.html">Get to know Pearl Tours</a>
       </div>

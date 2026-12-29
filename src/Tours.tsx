@@ -56,7 +56,7 @@ export default function Tours() {
       <h2>Browse by category</h2>
       <nav className="category-picker" aria-label="Tour categories">
         {TOUR_CATEGORIES.map(item =>
-          <a key={item.id} href={'tours.html?category=' + item.id + '#itineraries'}
+          <a key={item.id} href={'tours?category=' + item.id + '#itineraries'}
             onClick={event => chooseCategory(event, item.id)}
             aria-current={item === selected ? 'true' : undefined}>
             <img src={item.image} alt="" loading="lazy" />

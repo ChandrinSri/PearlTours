@@ -45,7 +45,7 @@ export default function Hero() {
       <p className="home-kicker">Discover Sri Lanka with Pearl Tours</p>
       <h1>Sri Lanka,<br />at your pace.</h1>
       <p>From the tea hills to the Indian Ocean, discover Sri Lanka with expert local guidance and personalised travel planning from Australia.</p>
-      <div className="home-hero-actions"><a className="home-button home-primary" href="tours.html">Explore journeys</a><a className="home-button light-outline" href="contact.html">Plan my trip</a></div>
+      <div className="home-hero-actions"><a className="home-button home-primary" href="tours">Explore journeys</a><a className="home-button light-outline" href="contact">Plan my trip</a></div>
     </div>
     <a className="home-scroll" href="#featured">Explore the island <span aria-hidden="true">↓</span></a>
     {visible && <button onClick={togglePlayback}>{paused ? 'Play film' : 'Pause film'}</button>}

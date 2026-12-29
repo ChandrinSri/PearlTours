@@ -6,8 +6,8 @@ import Footer from './Footer'
 export default function TourDetail({ tour }: { tour: Tour }) {
   const related = tour.relatedTourIds.flatMap(id => tours.filter(item => item.id === id))
   const detail = useRef<HTMLElement>(null)
-  const enquiryHref = '../contact.html?tour=' + encodeURIComponent(tour.slug)
-  const categoryHref = '../tours.html?category=' + encodeURIComponent(tour.categoryId) + '#itineraries'
+  const enquiryHref = '../contact?tour=' + encodeURIComponent(tour.slug)
+  const categoryHref = '../tours?category=' + encodeURIComponent(tour.categoryId) + '#itineraries'
 
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
@@ -30,8 +30,8 @@ export default function TourDetail({ tour }: { tour: Tour }) {
         <img src={tour.image} alt="" fetchPriority="high" />
         <div className="tour-journey-heading">
           <nav aria-label="Breadcrumb">
-            <a href="../index.html">Home</a><span aria-hidden="true">/</span>
-            <a href="../tours.html">Our tours</a><span aria-hidden="true">/</span>
+            <a href="../">Home</a><span aria-hidden="true">/</span>
+            <a href="../tours">Our tours</a><span aria-hidden="true">/</span>
             <a href={categoryHref}>{tour.category}</a>
           </nav>
           <h1>{tour.title}</h1>
@@ -84,7 +84,7 @@ export default function TourDetail({ tour }: { tour: Tour }) {
           </section>
           {related.length > 0 && <section className="tour-journey-card tour-related-card">
             <h2>Related tours</h2>
-            <ul>{related.map(item => <li key={item.id}><a href={item.slug + '.html'}>
+            <ul>{related.map(item => <li key={item.id}><a href={item.slug}>
               <img src={item.image} alt="" loading="lazy" />
               <span><strong>{item.title}</strong><small>{item.duration}</small></span><span aria-hidden="true">→</span>
             </a></li>)}</ul>

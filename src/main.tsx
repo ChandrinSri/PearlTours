@@ -8,12 +8,14 @@ import TourDetail from './TourDetail'
 import { tours } from './data'
 import './site.css'
 
-const tour = tours.find(item => location.pathname.endsWith(`/tours/${item.slug}.html`))
+// Accept both canonical clean paths and legacy HTML URLs.
+const path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '')
+const tour = tours.find(item => path.endsWith(`/tours/${item.slug}`))
 const pages: Record<string, React.ReactNode> = {
-  'about.html': <About />,
-  'contact.html': <Contact />,
-  'tours.html': <Tours />,
-  'experiences.html': <Experiences />,
+  'about': <About />,
+  'contact': <Contact />,
+  'tours': <Tours />,
+  'experiences': <Experiences />,
 }
-const page = pages[location.pathname.split('/').pop() ?? ''] ?? <Home />
+const page = pages[path.split('/').pop() ?? ''] ?? <Home />
 createRoot(document.getElementById('root')!).render(tour ? <TourDetail tour={tour} /> : page)

@@ -17,12 +17,12 @@ function FeaturedTours() {
         <p>Discover vibrant traditions, explore ancient kingdoms or slow down by the coast. Find an itinerary that feels right for you.</p>
       </div>
       <div className="home-tour-grid">
-        {featured.map(tour => <a className="home-tour-card" data-reveal href={'tours/' + tour.slug + '.html'} key={tour.slug}>
+        {featured.map(tour => <a className="home-tour-card" data-reveal href={'tours/' + tour.slug} key={tour.slug}>
           <img src={tour.image} alt="" loading="lazy" />
           <div className="home-tour-copy"><small>{tour.duration}</small><h3>{tour.title}</h3><p>{tour.description}</p><span>View itinerary</span></div>
         </a>)}
       </div>
-      <a className="home-button light-outline" href="tours.html">Browse all tours</a>
+      <a className="home-button light-outline" href="tours">Browse all tours</a>
     </div>
   </section>
 }
@@ -35,7 +35,7 @@ function Interests() {
         <p>From ancient cities to quiet escapes, explore our collection by the kind of holiday you have in mind.</p>
       </div>
       <div className="home-interest-grid">
-        {TOUR_CATEGORIES.map(category => <a data-reveal href={'tours.html?category=' + category.id + '#itineraries'} key={category.id}>
+        {TOUR_CATEGORIES.map(category => <a data-reveal href={'tours?category=' + category.id + '#itineraries'} key={category.id}>
           <img loading="lazy" src={category.image} alt="" /><span><strong>{category.title}</strong><small>{category.subTours.length} {category.subTours.length === 1 ? 'itinerary' : 'itineraries'}</small></span>
         </a>)}
       </div>
@@ -53,7 +53,7 @@ function WhyPearl() {
         <h2 id="why-pearl">A journey with a personal touch.</h2>
         <p>Based in Australia, Pearl Tours brings together experienced travel professionals and an established network of tourism partners across Sri Lanka.</p>
         <p>Tell us what you love, how you like to travel and the places you're drawn to. Together, we can shape a holiday around your interests.</p>
-        <a className="home-button dark-outline" href="about.html">Get to know Pearl Tours</a>
+        <a className="home-button dark-outline" href="about">Get to know Pearl Tours</a>
       </div>
     </div>
   </section>
@@ -69,7 +69,7 @@ function PlanTrip() {
         <div><h3>Make it yours</h3><p>Tell us your travel dates, interests and the pace you enjoy.</p></div>
         <div><h3>Talk to us</h3><p>We'll discuss your plans and options for your journey.</p></div>
       </div>
-      <a className="home-button home-primary" href="contact.html">Start planning my trip</a>
+      <a className="home-button home-primary" href="contact">Start planning my trip</a>
     </div>
   </section>
 }

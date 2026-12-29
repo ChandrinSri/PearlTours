@@ -3,10 +3,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 type Page = 'tours' | 'experiences' | 'about' | 'contact'
 
 const links: { page: Page; label: string; href: string }[] = [
-  { page: 'tours', label: 'Our tours', href: 'tours.html' },
-  { page: 'experiences', label: 'Experiences', href: 'experiences.html' },
-  { page: 'about', label: 'About us', href: 'about.html' },
-  { page: 'contact', label: 'Plan my trip', href: 'contact.html' },
+  { page: 'tours', label: 'Our tours', href: 'tours' },
+  { page: 'experiences', label: 'Experiences', href: 'experiences' },
+  { page: 'about', label: 'About us', href: 'about' },
+  { page: 'contact', label: 'Plan my trip', href: 'contact' },
 ]
 
 export default function SiteNavigation({ activePage, overlay = false, basePath = '' }: {
@@ -37,7 +37,7 @@ export default function SiteNavigation({ activePage, overlay = false, basePath =
   }, [overlay])
 
   return <header ref={header} className={'site-navigation' + (overlay ? ' home-nav' : ' site-navigation-sticky') + (scrolled ? ' is-scrolled' : '')}>
-    <a href={basePath + 'index.html'} aria-label="Pearl Tours home">
+    <a href={basePath + './'} aria-label="Pearl Tours home">
       <img className="wordmark" src={basePath + 'pearl.png'} alt="Pearl Tours" />
     </a>
     <nav aria-label="Main navigation">

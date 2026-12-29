@@ -1,0 +1,26 @@
+# Pearl Tours: static Vite pages with clean public URLs.
+# Keep this file at the domain root alongside index.html.
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Redirect legacy URLs only when the browser requested them, not when
+  # an internal rewrite below resolves a clean URL to its HTML file.
+  RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/+[^\s?]+\.html[?\s] [NC]
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^(about|contact|experiences|tours|tours/[a-z0-9-]+)\.html$ /$1 [R=301,L]
+
+  # Prefer no trailing slash, including /tours which also has a real
+  # directory for the individual itineraries. Keep query strings intact.
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(about|contact|experiences|tours|tours/[a-z0-9-]+)/$ /$1 [R=301,L]
+
+  # Serve the original built HTML without exposing its extension.
+  # The explicit page list avoids rewriting images, JS, CSS and other files.
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(about|contact|experiences|tours|tours/[a-z0-9-]+)$ $1.html [L]
+</IfModule>

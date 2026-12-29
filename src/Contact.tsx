@@ -330,7 +330,7 @@ export default function Contact() {
               <p className="home-kicker">Your journey</p>
               <h2 aria-live="polite">{previewTour?.title ?? previewExperience?.title ?? 'Sri Lanka, at your pace.'}</h2>
               <p>{previewTour?.duration ?? previewExperience?.duration ?? 'A personalised itinerary'}</p>
-              <a href={previewTour ? 'tours/' + previewTour.slug + '.html' : previewExperience ? 'experiences.html#' + previewExperience.id : 'tours.html'}>{previewTour ? 'View itinerary' : previewExperience ? 'View experience' : 'Explore our tours'} <span aria-hidden="true">→</span></a>
+              <a href={previewTour ? 'tours/' + previewTour.slug : previewExperience ? 'experiences#' + previewExperience.id : 'tours'}>{previewTour ? 'View itinerary' : previewExperience ? 'View experience' : 'Explore our tours'} <span aria-hidden="true">→</span></a>
             </div>
           </div>
           <div className="contact-next"><h3>What happens next?</h3><p>Share your enquiry with Pearl Tours so we can discuss your plans, tailor the itinerary and work through the details together.</p></div>

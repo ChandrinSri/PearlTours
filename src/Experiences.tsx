@@ -6,7 +6,7 @@ import { catalogue } from './experienceCatalogue'
 type Experience = typeof catalogue[number]
 const featured = ['pidurangala-sunrise', 'jeep-safari', 'market-visit-cook']
 const categories = ['All', ...new Set(catalogue.map(item => item.category))]
-const experienceUrl = (id: string) => 'experiences.html#' + id
+const experienceUrl = (id: string) => 'experiences#' + id
 
 function ExperienceCard({ item }: { item: Experience }) {
   return <article className="activity-card">
@@ -30,7 +30,7 @@ export function FeaturedExperiences() {
     <div className="activity-grid">{featured.flatMap(id => catalogue.filter(item => item.id === id)).map(item =>
       <ExperienceCard key={item.id} item={item} />
     )}</div>
-    <a className="activity-discover" href="experiences.html">Explore all experiences</a>
+    <a className="activity-discover" href="experiences">Explore all experiences</a>
   </section>
 }
 
@@ -40,12 +40,12 @@ function ExperienceDetail({ item }: { item: Experience }) {
     <div className="detail-hero">
       <img src={item.image} alt="" />
       <div className="detail-heading">
-        <nav aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="experiences.html">Experiences</a> / {item.title}</nav>
+        <nav aria-label="Breadcrumb"><a href="./">Home</a> / <a href="experiences">Experiences</a> / {item.title}</nav>
         <p>{item.category}</p>
         <h1>{item.title}</h1>
       </div>
     </div>
-    <div className="activity-info"><strong>{item.duration}</strong><span>{item.tags.join(' · ')}</span><a href="experiences.html">All experiences</a></div>
+    <div className="activity-info"><strong>{item.duration}</strong><span>{item.tags.join(' · ')}</span><a href="experiences">All experiences</a></div>
     <div className="detail-columns">
       <div>
         <section><h2>About this experience</h2>
@@ -65,7 +65,7 @@ function ExperienceDetail({ item }: { item: Experience }) {
         </section>}
       </div>
       <aside><section><h2>Plan this experience</h2><p>{item.description}</p>
-        <a className="cta" href={'contact.html?experience=' + item.id}>Enquire about this experience</a>
+        <a className="cta" href={'contact?experience=' + item.id}>Enquire about this experience</a>
       </section></aside>
     </div>
   </main>

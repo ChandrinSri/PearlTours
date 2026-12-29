@@ -14,7 +14,7 @@ export default function TourGrid({ tours }: { tours: Tour[] }) {
           <ul className="catalogue-trip-highlights" aria-label="Tour highlights">
             {tour.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}
           </ul>
-          <a className="catalogue-trip-link" href={`tours/${tour.slug}.html`} aria-label={`View itinerary for ${tour.title}`}>View itinerary <span aria-hidden="true">→</span></a>
+          <a className="catalogue-trip-link" href={`tours/${tour.slug}`} aria-label={`View itinerary for ${tour.title}`}>View itinerary <span aria-hidden="true">→</span></a>
         </div>
       </article>
     )}</div>

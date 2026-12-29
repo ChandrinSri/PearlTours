@@ -37,7 +37,7 @@ export default function About() {
             <h2>Two countries.<br />One connection.</h2>
             <p>Pearl Tours is an Australian-based travel company backed by in-depth local knowledge and established connections throughout Sri Lanka's tourism industry. We help travellers discover the island through thoughtfully planned holidays, from its ancient cities and tea-covered hills to its wildlife and beautiful coastline.</p>
             <p>We bring together personal communication in Australia and practical knowledge of Sri Lanka's tourism industry. Every journey begins with understanding what you want from your holiday.</p>
-            <a className="home-button dark-outline" href="tours.html">Explore our tours</a>
+            <a className="home-button dark-outline" href="tours">Explore our tours</a>
           </div>
           <figure className="about-story-image" data-reveal>
             <img src={photo('galle-fort-walk')} alt="Galle Fort on the Sri Lankan coast" loading="lazy" />
@@ -80,8 +80,8 @@ export default function About() {
           <h2>Let's discover Sri Lanka together.</h2>
           <p>Tell us what inspires you, and let's start planning a journey that feels right for you.</p>
           <div className="about-closing-actions">
-            <a className="home-button home-primary" href="contact.html">Plan my trip</a>
-            <a className="home-button light-outline" href="experiences.html">Explore experiences</a>
+            <a className="home-button home-primary" href="contact">Plan my trip</a>
+            <a className="home-button light-outline" href="experiences">Explore experiences</a>
           </div>
         </div>
       </section>

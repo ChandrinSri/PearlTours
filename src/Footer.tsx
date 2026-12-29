@@ -11,11 +11,11 @@ const platforms = [
 ]
 const featuredCategories = ['eco', 'beach', 'cultural', 'adventure', 'wellness', 'wedding']
 const quickLinks = [
-  { title: 'Our tours', href: 'tours.html' },
-  { title: 'Experiences', href: 'experiences.html' },
-  { title: 'About us', href: 'about.html' },
-  { title: 'Why Pearl Tours?', href: 'index.html#why-pearl' },
-  { title: 'Contact us', href: 'contact.html' },
+  { title: 'Our tours', href: 'tours' },
+  { title: 'Experiences', href: 'experiences' },
+  { title: 'About us', href: 'about' },
+  { title: 'Why Pearl Tours?', href: './#why-pearl' },
+  { title: 'Contact us', href: 'contact' },
 ]
 
 function validLink(value?: string) {
@@ -36,12 +36,12 @@ export default function Footer({ basePath = '' }: { basePath?: string } = {}) {
           <h2>Let Sri Lanka surprise you.</h2>
           <p>Start planning an island journey that's truly yours.</p>
         </div>
-        <a className="footer-plan" href={basePath + 'contact.html'}>Plan my trip <span aria-hidden="true">→</span></a>
+        <a className="footer-plan" href={basePath + 'contact'}>Plan my trip <span aria-hidden="true">→</span></a>
       </div>
 
       <div className="footer-grid">
         <div className="footer-brand">
-          <a className="footer-logo-link" href={basePath + 'index.html'} aria-label="Pearl Tours home">
+          <a className="footer-logo-link" href={basePath + './'} aria-label="Pearl Tours home">
             <img className="footer-logo" src={basePath + 'pearl.png'} alt="Pearl Tours" loading="lazy" />
           </a>
           <p>Personalised Sri Lankan holidays, planned with care in Australia and supported by experienced local teams on the island.</p>
@@ -61,9 +61,9 @@ export default function Footer({ basePath = '' }: { basePath?: string } = {}) {
           <h3>Discover Sri Lanka</h3>
           <ul>{featuredCategories.map(id => {
             const category = TOUR_CATEGORIES.find(item => item.id === id)
-            return category && <li key={id}><a href={basePath + 'tours.html?category=' + id + '#itineraries'}>{category.title}</a></li>
+            return category && <li key={id}><a href={basePath + 'tours?category=' + id + '#itineraries'}>{category.title}</a></li>
           })}</ul>
-          <a className="footer-all-tours" href={basePath + 'tours.html'}>View all tours <span aria-hidden="true">→</span></a>
+          <a className="footer-all-tours" href={basePath + 'tours'}>View all tours <span aria-hidden="true">→</span></a>
         </nav>
 
         <nav aria-label="Quick links" className="footer-links">

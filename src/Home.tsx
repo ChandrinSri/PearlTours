@@ -9,17 +9,18 @@ import { tours } from './data'
 import { TOUR_CATEGORIES } from './tourCatalogue'
 
 function FeaturedTours() {
-  const featured = ['festival-1', 'cultural', 'south-coast'].flatMap(slug => tours.filter(tour => tour.slug === slug))
+  const featured = ['eco', 'cultural', 'south-coast'].flatMap(slug => tours.filter(tour => tour.slug === slug))
+  const safari = catalogue.find(item => item.id === 'jeep-safari')
   return <section id="featured" className="home-panel home-tours">
     <div className="home-inner">
       <div className="home-section-heading" data-reveal>
         <div><p className="home-kicker">Curated Sri Lankan journeys</p><h2>Find your journey.</h2></div>
-        <p>Discover vibrant traditions, explore ancient kingdoms or slow down by the coast. Find an itinerary that feels right for you.</p>
+        <p>Discover extraordinary wildlife, explore ancient kingdoms or slow down by the coast. Find an itinerary that feels right for you.</p>
       </div>
       <div className="home-tour-grid">
         {featured.map(tour => <a className="home-tour-card" data-reveal href={'tours/' + tour.slug} key={tour.slug}>
-          <img src={tour.image} alt="" loading="lazy" />
-          <div className="home-tour-copy"><small>{tour.duration}</small><h3>{tour.title}</h3><p>{tour.description}</p><span>View itinerary</span></div>
+          <img src={tour.slug === 'eco' ? safari?.image ?? tour.image : tour.image} alt="" loading="lazy" />
+          <div className="home-tour-copy"><small>{tour.duration}</small><h3>{tour.title}</h3><p>{tour.slug === 'eco' ? 'Explore rainforests, discover village life and look for wild elephants on an Udawalawe safari.' : tour.description}</p><span>View itinerary</span></div>
         </a>)}
       </div>
       <a className="home-button light-outline" href="tours">Browse all tours</a>

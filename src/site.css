@@ -709,3 +709,72 @@ body{color:#123B5D}.hero{padding:0;min-height:clamp(480px,68svh,760px);backgroun
 .contact-direct a { text-underline-offset: .25em; }
 @media (max-width: 60rem) { .contact-direct dl { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 34rem) { .contact-direct dl { grid-template-columns: minmax(0,1fr); } }
+
+
+/* Keep native date controls within their grid tracks, including iOS WebKit's
+   intrinsic date editor. The system date picker remains available. */
+.trip-enquiry fieldset { grid-template-columns: minmax(0,1fr); }
+.contact-fields > *, .trip-enquiry fieldset > * { min-width: 0; max-width: 100%; }
+.trip-enquiry input[type="date"] {
+  display: block;
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 3rem;
+  text-align: left;
+}
+.trip-enquiry input[type="date"]::-webkit-date-and-time-value {
+  min-width: 0;
+  margin: 0;
+  text-align: left;
+}
+.trip-enquiry input[type="date"]::-webkit-datetime-edit {
+  min-width: 0;
+  padding: 0;
+}
+@media (max-width: 42rem) {
+  .trip-enquiry input:not([type=checkbox]), .trip-enquiry select,
+  .trip-enquiry textarea, .contact-review textarea {
+    font-size: 1rem;
+  }
+}
+
+/* Same-origin document navigation: the header stays in its own snapshot.
+   Only snapshot pseudo-elements translate; live sticky sections do not. */
+@view-transition { navigation: auto; }
+.site-navigation { view-transition-name: pearl-navigation; }
+@keyframes pearl-page-out {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes pearl-page-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pearl-page-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root), ::view-transition-group(pearl-navigation) {
+    animation-duration: .35s;
+    animation-timing-function: ease-in-out;
+  }
+  ::view-transition-group(pearl-navigation) { z-index: 1; }
+  ::view-transition-old(root) { animation: pearl-page-out .35s ease-in-out both; }
+  ::view-transition-new(root) { animation: pearl-page-in .35s ease-in-out both; }
+  ::view-transition-old(pearl-navigation), ::view-transition-new(pearl-navigation) {
+    animation-duration: .35s;
+    animation-timing-function: ease-in-out;
+  }
+  /* Older browsers get a non-blocking entrance without altering navigation. */
+  .pearl-page-fallback #root { animation: pearl-page-fade .35s ease-in-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

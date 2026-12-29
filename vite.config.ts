@@ -35,10 +35,28 @@ function cleanPageUrls(): Plugin {
   }
 }
 
+// Apply the same browser icons to every HTML entry, including nested tours.
+function pearlFavicons(): Plugin {
+  return {
+    name: 'pearl-favicons',
+    transformIndexHtml: {
+      order: 'pre',
+      handler() {
+        return [
+          { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48 64x64' }, injectTo: 'head' },
+          { tag: 'link', attrs: { rel: 'icon', type: 'image/png', href: '/favicon.png', sizes: '224x224' }, injectTo: 'head' },
+          { tag: 'link', attrs: { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg', sizes: 'any' }, injectTo: 'head' },
+          { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' }, injectTo: 'head' },
+        ]
+      },
+    },
+  }
+}
+
 export default defineConfig({
   base: './',
   appType: 'mpa',
-  plugins: [cleanPageUrls()],
+  plugins: [cleanPageUrls(), pearlFavicons()],
   build: {
     rollupOptions: {
       input: htmlEntries,
